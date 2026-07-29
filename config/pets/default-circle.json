@@ -1,0 +1,18 @@
+{
+  "id": "default-circle",
+  "type": "procedural-circle",
+  "displayName": "Default Circle",
+  "radius": 42,
+  "color": "#ff6f61",
+  "movement": {
+    "speedPixelsPerSecond": 90,
+    "idleDurationMs": {
+      "min": 1800,
+      "max": 4200
+    },
+    "movingDurationMs": {
+      "min": 2400,
+      "max": 6200
+    }
+  }
+}
