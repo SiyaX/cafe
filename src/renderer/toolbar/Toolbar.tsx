@@ -1,5 +1,7 @@
 import boardIcon from "../../../assets/images/board.png";
 import mainIcon from "../../../assets/images/main.png";
+import settingIcon from "../../../assets/images/setting.png";
+import albumIcon from "../../../assets/images/album.png";
 
 export function Toolbar(): React.JSX.Element {
   const enableInteraction = (): void => {
@@ -12,13 +14,26 @@ export function Toolbar(): React.JSX.Element {
 
   return (
     <div className="toolbar-shell" onMouseEnter={enableInteraction} onMouseLeave={disableInteraction}>
-      <div className="toolbar-art" aria-hidden="true">
-        <img className="toolbar-art-image toolbar-board-image" src={boardIcon} alt="" draggable={false} />
-        <img className="toolbar-art-image toolbar-main-image" src={mainIcon} alt="" draggable={false} />
+      <div className="toolbar-art">
+        <img className="toolbar-art-image toolbar-main-image" src={boardIcon} alt="" draggable={false} aria-hidden="true" />
+        <img className="toolbar-art-image toolbar-main-image" src={mainIcon} alt="" draggable={false} aria-hidden="true" />
+        <img className="toolbar-art-image toolbar-main-image" src={albumIcon} alt="" draggable={false} aria-hidden="true" />
+        <img
+          className="toolbar-art-image toolbar-main-image toolbar-setting-image"
+          src={settingIcon}
+          alt="Open settings"
+          draggable={false}
+          role="button"
+          tabIndex={0}
+          onClick={() => window.mazzo.openSettings()}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              window.mazzo.openSettings();
+            }
+          }}
+        />
       </div>
-      <button className="settings-menu-button" type="button" aria-label="Open settings" onClick={() => window.mazzo.openSettings()}>
-        <span aria-hidden="true">⚙</span>
-      </button>
     </div>
   );
 }

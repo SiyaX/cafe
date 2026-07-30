@@ -1,8 +1,8 @@
 import type { AppSettings, PetConfig } from "./types";
 
 export const PET_WINDOW_HEIGHT = 220;
-export const TOOLBAR_WIDTH = 260;
-export const TOOLBAR_HEIGHT = 96;
+export const TOOLBAR_WIDTH = 600;
+export const TOOLBAR_HEIGHT = 400;
 export const TOOLBAR_GAP = 8;
 export const SETTINGS_WINDOW_WIDTH = 420;
 export const SETTINGS_WINDOW_HEIGHT = 360;

@@ -40,60 +40,71 @@ input {
   width: 100%;
   height: 100%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  padding: 0 12px;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0;
   background: transparent;
   color: #172026;
 }
 
 .toolbar-art {
   position: relative;
-  width: 146px;
-  height: 124px;
+  width: 100%;
+  height: 100%;
   flex: 0 0 auto;
 }
 
 .toolbar-art-image {
   position: absolute;
-  right: 0;
-  bottom: 0;
+  left: 0;
+  top: 0;
   display: block;
-  width: 124px;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: right bottom;
   pointer-events: none;
   user-select: none;
 }
 
-.toolbar-board-image {
-  right: 22px;
-  bottom: 5px;
-  z-index: 0;
-}
 
 .toolbar-main-image {
-  z-index: 1;
+  z-index: 2;
+}
+
+.toolbar-setting-image {
+  z-index: 3;
+  pointer-events: auto;
+  cursor: pointer;
 }
 
 .settings-menu-button {
-  width: 64px;
-  height: 64px;
+  position: absolute;
+  right: 20px;
+  bottom: 170px;
+  width: 72px;
+  height: 72px;
   border: 0;
-  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  z-index: 3;
   display: grid;
   place-items: center;
-  background: #eaf1f2;
-  color: #172026;
-  cursor: pointer;
-  overflow: hidden;
-  padding: 0;
-  font-size: 28px;
-  box-shadow: 0 8px 20px rgb(18 24 28 / 14%);
 }
 
-.settings-menu-button:hover {
-  background: #dbe7e9;
+.settings-menu-button:hover .settings-menu-icon {
+  transform: scale(1.08);
+}
+
+.settings-menu-icon {
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  transition: transform 120ms ease-out;
 }
 
 .settings-window {
