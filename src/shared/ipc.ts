@@ -4,5 +4,9 @@ export const IPC_CHANNELS = {
   settingsChanged: "settings:changed",
   petConfigGet: "pet-config:get",
   settingsOpen: "settings:open",
-  windowMousePassthrough: "window:mouse-passthrough"
+  windowMousePassthrough: "window:mouse-passthrough",
+  achievementsGet: "achievements:get",
+  achievementsChanged: "achievements:changed",
+  achievementUnlock: "achievement:unlock",
+  achievementMarkSeen: "achievement:mark-seen",
 } as const;

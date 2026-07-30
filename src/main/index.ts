@@ -1,10 +1,12 @@
 import { app, ipcMain } from "electron";
+import { AchievementService } from "./AchievementService";
 import { ConfigService } from "./ConfigService";
 import { WindowManager } from "./WindowManager";
 import { IPC_CHANNELS } from "../shared/ipc";
 import type { RendererWindowKind, SettingsPatch } from "../shared/types";
 
 let configService: ConfigService;
+let achievementService: AchievementService;
 let windowManager: WindowManager;
 
 const acquireSingleInstanceLock = app.requestSingleInstanceLock();
@@ -15,7 +17,11 @@ if (!acquireSingleInstanceLock) {
 
 app.whenReady().then(() => {
   configService = new ConfigService();
+  achievementService = new AchievementService();
   windowManager = new WindowManager(() => configService.loadSettings());
+
+  // Bridge: any state change in AchievementService → broadcast to every window.
+  achievementService.onChange((state) => windowManager.broadcastAchievements(state));
 
   registerIpcHandlers();
   windowManager.createCoreWindows();
@@ -47,5 +53,13 @@ function registerIpcHandlers(): void {
     (_event, windowKind: RendererWindowKind, ignore: boolean) => {
       windowManager.setMousePassthrough(windowKind, ignore);
     }
+  );
+
+  ipcMain.handle(IPC_CHANNELS.achievementsGet, () => achievementService.getState());
+  ipcMain.handle(IPC_CHANNELS.achievementUnlock, (_event, id: string) =>
+    achievementService.unlock(id)
+  );
+  ipcMain.handle(IPC_CHANNELS.achievementMarkSeen, (_event, id: string) =>
+    achievementService.markSeen(id)
   );
 }

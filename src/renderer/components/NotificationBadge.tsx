@@ -1,0 +1,49 @@
+import { useShallow } from "zustand/react/shallow";
+import {
+  selectPendingForAnchor,
+  useNotificationsStore
+} from "../store/notificationsStore";
+import type { NotificationAnchor } from "../../shared/achievements";
+
+interface NotificationBadgeProps {
+  anchor: NotificationAnchor;
+  children: React.ReactNode;
+}
+
+/**
+ * Wraps a UI element and overlays a "!" badge whenever there is at least one
+ * unseen achievement pinned to `anchor`. Clicking the badge marks every
+ * pending achievement for the anchor as seen.
+ *
+ * The visual placement of the badge is driven by CSS keyed off the
+ * `data-anchor` attribute — see styles.css.
+ */
+export function NotificationBadge({ anchor, children }: NotificationBadgeProps): React.JSX.Element {
+  const pending = useNotificationsStore(useShallow(selectPendingForAnchor(anchor)));
+  const markSeen = useNotificationsStore((s) => s.markSeen);
+  const hasBadge = pending.length > 0;
+
+  const handleAck = (event: React.MouseEvent): void => {
+    event.stopPropagation();
+    for (const item of pending) {
+      void markSeen(item.id);
+    }
+  };
+
+  return (
+    <div className="notification-anchor" data-anchor={anchor}>
+      {children}
+      {hasBadge && (
+        <button
+          type="button"
+          className="notification-badge"
+          aria-label={`${pending.length} new notification${pending.length > 1 ? "s" : ""}`}
+          title={pending.map((p) => p.displayName).join(", ")}
+          onClick={handleAck}
+        >
+          !
+        </button>
+      )}
+    </div>
+  );
+}

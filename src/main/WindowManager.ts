@@ -9,6 +9,7 @@ import {
   TOOLBAR_WIDTH
 } from "../shared/constants";
 import { IPC_CHANNELS } from "../shared/ipc";
+import type { AchievementState } from "../shared/achievements";
 import type { AppSettings, RendererWindowKind } from "../shared/types";
 
 export class WindowManager {
@@ -161,6 +162,14 @@ export class WindowManager {
     for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow]) {
       if (win && !win.isDestroyed()) {
         win.webContents.send(IPC_CHANNELS.settingsChanged, settings);
+      }
+    }
+  }
+
+  broadcastAchievements(state: AchievementState): void {
+    for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow]) {
+      if (win && !win.isDestroyed()) {
+        win.webContents.send(IPC_CHANNELS.achievementsChanged, state);
       }
     }
   }

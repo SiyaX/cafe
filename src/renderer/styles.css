@@ -78,6 +78,77 @@ input {
   cursor: pointer;
 }
 
+/* Notification badge system
+   ------------------------------------------------------------------
+   `.notification-anchor` wraps a UI element. Inside `.toolbar-art`
+   we want it to overlay the same rect as the wrapped image, so the
+   badge can be positioned per-anchor via `data-anchor` selectors. */
+.toolbar-art > .notification-anchor {
+  position: absolute;
+  inset: 0;
+}
+
+.notification-badge {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: #ff3b30;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgb(18 24 28 / 30%);
+  animation: notification-badge-pop 220ms ease-out;
+}
+
+.notification-badge:hover {
+  transform: scale(1.08);
+}
+
+/* Per-anchor placement of the badge. Coordinates are chosen so the
+   badge sits at the top-right of each visible icon inside the toolbar. */
+.notification-anchor[data-anchor="toolbar.album"] .notification-badge {
+  top: 40px;
+  right: 40px;
+}
+
+.notification-anchor[data-anchor="toolbar.board"] .notification-badge {
+  top: 40px;
+  right: 90px;
+}
+
+.notification-anchor[data-anchor="toolbar.main"] .notification-badge {
+  top: 40px;
+  right: 20px;
+}
+
+.notification-anchor[data-anchor="toolbar.settings"] .notification-badge {
+  top: 0;
+  right: 0;
+}
+
+@keyframes notification-badge-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
 .settings-menu-button {
   position: absolute;
   right: 20px;
