@@ -6,7 +6,7 @@ import { PetCanvasHost } from "./pet/PetCanvasHost";
 import { SettingsWindow } from "./settings/SettingsWindow";
 import { Toolbar } from "./toolbar/Toolbar";
 import type { RendererWindowKind } from "../shared/types";
-import "./styles.css";
+import "./styles/global.less";
 
 function App(): React.JSX.Element {
   const [loaded, setLoaded] = useState(false);

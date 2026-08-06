@@ -1,0 +1,78 @@
+// Global, unscoped styles.
+// Everything here is intentionally NOT a CSS module: base resets, root
+// tokens, and the shared layered-art system that any component reuses.
+
+@import (reference) "./tokens.less";
+
+:root {
+  color: @color-ink;
+  background: transparent;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.loading {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+// Reusable layered-art system (kept global so any component can reuse it)
+// ------------------------------------------------------------------
+// `.art-stack` is any group that stacks images on top of each other.
+// Each `.art-layer` fills the group and is fine-tuned per-image with
+// CSS variables, so one image can be nudged/scaled relative to the
+// others without touching the rest. Reuse anywhere by adding the two
+// classes and overriding the variables per layer.
+//
+// Tunable per layer (all optional, defaults keep the old behaviour):
+//   --layer-anchor  object-position within the layer   (right bottom)
+//   --layer-x       horizontal nudge                    (0)
+//   --layer-y       vertical nudge                       (0)
+//   --layer-scale   scale about the anchor corner        (1)
+//   --layer-z       stacking order                        (1)
+.art-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.art-layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: var(--layer-anchor, right bottom);
+  transform: translate(var(--layer-x, 0), var(--layer-y, 0)) scale(var(--layer-scale, 1));
+  transform-origin: right bottom;
+  z-index: var(--layer-z, 1);
+  pointer-events: none;
+  user-select: none;
+}
+
+.art-layer--interactive {
+  pointer-events: auto;
+  cursor: pointer;
+}

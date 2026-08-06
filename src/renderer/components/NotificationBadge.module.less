@@ -1,0 +1,69 @@
+@import (reference) "../styles/tokens.less";
+
+// Wraps a UI element so a badge can be overlaid on it. `position: relative`
+// makes the absolutely-positioned badge resolve against this box by default;
+// specific contexts (e.g. the toolbar) may override the positioning.
+.anchor {
+  position: relative;
+}
+
+.badge {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: @color-danger;
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 10;
+  box-shadow: 0 2px 6px rgb(18 24 28 / 30%);
+  animation: notification-badge-pop 220ms ease-out;
+
+  &:hover {
+    transform: scale(1.08);
+  }
+}
+
+// Per-anchor placement of the badge, keyed off the `data-anchor` attribute.
+// Coordinates put the badge at the top-right of each visible toolbar icon.
+.anchor[data-anchor="toolbar.album"] .badge {
+  top: 40px;
+  right: 40px;
+}
+
+.anchor[data-anchor="toolbar.board"] .badge {
+  top: 40px;
+  right: 90px;
+}
+
+.anchor[data-anchor="toolbar.main"] .badge {
+  top: 40px;
+  right: 20px;
+}
+
+.anchor[data-anchor="toolbar.settings"] .badge {
+  top: 0;
+  right: 0;
+}
+
+@keyframes notification-badge-pop {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

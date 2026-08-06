@@ -1,12 +1,13 @@
 import type { HorizontalAnchor, PetLayerMode } from "../../shared/types";
 import { useSettingsStore } from "../store/settingsStore";
+import styles from "./SettingsWindow.module.less";
 
 export function SettingsWindow(): React.JSX.Element {
   const settings = useSettingsStore((state) => state.settings);
   const updateSettings = useSettingsStore((state) => state.updateSettings);
 
   if (!settings) {
-    return <div className="settings-window" />;
+    return <div className={styles.window} />;
   }
 
   const setLayerMode = (petLayerMode: PetLayerMode): void => {
@@ -22,24 +23,24 @@ export function SettingsWindow(): React.JSX.Element {
   };
 
   return (
-    <main className="settings-window">
-      <header className="settings-header">
+    <main className={styles.window}>
+      <header className={styles.header}>
         <h1>Mazzo Settings</h1>
       </header>
 
-      <section className="settings-section">
+      <section className={styles.section}>
         <h2>Pet Layer Mode</h2>
-        <div className="segmented-control">
+        <div className={styles.segmentedControl}>
           <button
             type="button"
-            className={settings.petLayerMode === "alwaysAbove" ? "active" : ""}
+            className={settings.petLayerMode === "alwaysAbove" ? styles.active : ""}
             onClick={() => setLayerMode("alwaysAbove")}
           >
             Always Above
           </button>
           <button
             type="button"
-            className={settings.petLayerMode === "alwaysBelow" ? "active" : ""}
+            className={settings.petLayerMode === "alwaysBelow" ? styles.active : ""}
             onClick={() => setLayerMode("alwaysBelow")}
           >
             Always Below
@@ -47,9 +48,9 @@ export function SettingsWindow(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="settings-section">
+      <section className={styles.section}>
         <h2>Pet Position</h2>
-        <label className="field">
+        <label className={styles.field}>
           <span>Bottom Offset</span>
           <input
             type="range"
@@ -61,12 +62,12 @@ export function SettingsWindow(): React.JSX.Element {
           <output>{settings.petPosition.bottomOffset}px</output>
         </label>
 
-        <div className="segmented-control">
+        <div className={styles.segmentedControl}>
           {(["left", "center", "right"] as const).map((anchor) => (
             <button
               key={anchor}
               type="button"
-              className={settings.petPosition.horizontalAnchor === anchor ? "active" : ""}
+              className={settings.petPosition.horizontalAnchor === anchor ? styles.active : ""}
               onClick={() => setHorizontalAnchor(anchor)}
             >
               {anchor[0].toUpperCase() + anchor.slice(1)}

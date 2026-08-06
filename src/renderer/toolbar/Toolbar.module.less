@@ -1,0 +1,47 @@
+@import (reference) "../styles/tokens.less";
+
+.shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0;
+  background: transparent;
+  color: @color-ink;
+}
+
+.art {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 auto;
+
+  // Per-image placement inside the toolbar group. These target the global
+  // `.art-layer` system (see styles/global.less), so we wrap them in
+  // `:global(...)` to opt out of module scoping. Adjust to move an
+  // individual image relative to the others.
+  :global(.art-layer[data-layer="board"]) {
+    --layer-z: 2;
+  }
+
+  :global(.art-layer[data-layer="main"]) {
+    --layer-z: 2;
+  }
+
+  :global(.art-layer[data-layer="album"]) {
+    --layer-z: 2;
+  }
+
+  :global(.art-layer[data-layer="setting"]) {
+    --layer-z: 3;
+  }
+
+  // A notification anchor placed directly inside the toolbar art should
+  // overlay the whole group. Selected by attribute so we don't have to
+  // reach into the NotificationBadge module's scoped class name.
+  > [data-anchor] {
+    position: absolute;
+    inset: 0;
+  }
+}

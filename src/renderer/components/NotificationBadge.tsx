@@ -4,6 +4,7 @@ import {
   useNotificationsStore
 } from "../store/notificationsStore";
 import type { NotificationAnchor } from "../../shared/achievements";
+import styles from "./NotificationBadge.module.less";
 
 interface NotificationBadgeProps {
   anchor: NotificationAnchor;
@@ -16,7 +17,7 @@ interface NotificationBadgeProps {
  * pending achievement for the anchor as seen.
  *
  * The visual placement of the badge is driven by CSS keyed off the
- * `data-anchor` attribute — see styles.css.
+ * `data-anchor` attribute — see NotificationBadge.module.less.
  */
 export function NotificationBadge({ anchor, children }: NotificationBadgeProps): React.JSX.Element {
   const pending = useNotificationsStore(useShallow(selectPendingForAnchor(anchor)));
@@ -31,12 +32,12 @@ export function NotificationBadge({ anchor, children }: NotificationBadgeProps):
   };
 
   return (
-    <div className="notification-anchor" data-anchor={anchor}>
+    <div className={styles.anchor} data-anchor={anchor}>
       {children}
       {hasBadge && (
         <button
           type="button"
-          className="notification-badge"
+          className={styles.badge}
           aria-label={`${pending.length} new notification${pending.length > 1 ? "s" : ""}`}
           title={pending.map((p) => p.displayName).join(", ")}
           onClick={handleAck}
