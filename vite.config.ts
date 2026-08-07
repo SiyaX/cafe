@@ -9,7 +9,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
-      "@": path.resolve(rootDir, "src")
+      "@": path.resolve(rootDir, "src"),
+      "@assets": path.resolve(rootDir, "assets")
     }
   },
   css: {

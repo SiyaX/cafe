@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { createPetEngine, type PetEngineRuntime } from "../../engine/create-pet-engine";
-import { useSettingsStore } from "../store/setting-store";
+import { createPetEngine, type PetEngineRuntime } from "@/engine/create-pet-engine";
+import { useSettingsStore } from "@/renderer/store/setting-store";
 import styles from "./pet-canvas-host.module.less";
 
 export function PetCanvasHost(): React.JSX.Element {
@@ -30,7 +30,7 @@ export function PetCanvasHost(): React.JSX.Element {
       runtimeRef.current?.engine.stop();
       runtimeRef.current = null;
     };
-  }, []);
+  }, [settings]);
 
   useEffect(() => {
     if (settings) {

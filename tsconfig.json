@@ -17,7 +17,8 @@
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": ["./src/*"],
+      "@assets/*": ["./assets/*"],
     }
   },
   "include": ["src/renderer", "src/engine", "src/pet", "src/shared", "src/vite-env.d.ts"]

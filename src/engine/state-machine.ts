@@ -1,6 +1,6 @@
-import type { Bounds } from "../shared";
-import type { Behavior } from "./behavior";
-import type { Pet } from "./pet";
+import type { Bounds } from "@/shared";
+import type { Behavior } from "@/engine/behavior";
+import type { Pet } from "@/engine/pet/pet";
 
 export class StateMachine {
   private currentBehavior: Behavior;

@@ -1,5 +1,5 @@
 import { Application, Container, Graphics, Sprite, type Texture } from "pixi.js";
-import type { Pet } from "../pet/pet";
+import type { Pet } from "@/engine/pet";
 import { AnimationType, type AppSettings, type SpriteAnimatedPetConfig } from "../shared";
 import type { AssetManager } from "./asset-manager";
 import type { System } from "../shared/system";

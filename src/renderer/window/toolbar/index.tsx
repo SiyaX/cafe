@@ -1,9 +1,9 @@
-import boardIcon from "../../../assets/images/board.png";
-import mainIcon from "../../../assets/images/main.png";
-import settingIcon from "../../../assets/images/setting.png";
-import albumIcon from "../../../assets/images/album.png";
-import { NotificationBadge } from "../components/NotificationBadge";
-import { useNotificationsStore } from "../store/notification-store";
+import boardIcon from "@assets/images/board.png";
+import mainIcon from "@assets/images/main.png";
+import settingIcon from "@assets/images/setting.png";
+import albumIcon from "@assets/images/album.png";
+import { NotificationBadge } from "@/renderer/components/NotificationBadge";
+import { useNotificationsStore } from "@/renderer/store/notification-store";
 import styles from "./toolbar.module.less";
 
 export function Toolbar(): React.JSX.Element {

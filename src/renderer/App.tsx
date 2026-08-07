@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { useSettingsStore } from "./store/setting-store";
 import { useNotificationsStore } from "./store/notification-store";
-import { PetCanvasHost } from "./pet/PetCanvasHost";
+import { PetCanvasHost } from "./window/pet";
 import { SettingsWindow } from "./settings/SettingsWindow";
-import { Toolbar } from "./toolbar/Toolbar";
-import type { RendererWindowKind } from "../shared";
+import { Toolbar } from "./window/toolbar";
+import type { RendererWindowKind } from "@/shared";
 import "./styles/global.less";
 
 function App(): React.JSX.Element {

@@ -1,5 +1,5 @@
 import type { Bounds } from "@/shared";
-import type { Pet } from "@/pet/pet";
+import type { Pet } from "@/engine/pet";
 
 export interface Behavior {
   readonly name: string;

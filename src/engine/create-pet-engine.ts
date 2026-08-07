@@ -4,7 +4,7 @@ import { Engine } from "./engine";
 import { MovementSystem } from "./movement-system";
 import { RenderSystem } from "./render-system";
 import { EventBus } from "./event-bus";
-import { Pet } from "../pet/pet";
+import { Pet } from "@/engine/pet";
 import type { AppSettings, PetConfig } from "../shared";
 
 export interface EngineEvents {
