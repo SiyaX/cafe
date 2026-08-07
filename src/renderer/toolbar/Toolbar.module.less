@@ -23,6 +23,8 @@
   // individual image relative to the others.
   :global(.art-layer[data-layer="board"]) {
     --layer-z: 2;
+    --layer-x: 30px;
+    --layer-y: -55px;
   }
 
   :global(.art-layer[data-layer="main"]) {
@@ -31,10 +33,14 @@
 
   :global(.art-layer[data-layer="album"]) {
     --layer-z: 2;
+    --layer-y: -65px;
+    --layer-x: 10px;
   }
 
   :global(.art-layer[data-layer="setting"]) {
     --layer-z: 3;
+    --layer-y: -80px;
+    --layer-x: 70px;
   }
 
   // A notification anchor placed directly inside the toolbar art should

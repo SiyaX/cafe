@@ -4,6 +4,7 @@ import settingIcon from "../../../assets/images/setting.png";
 import albumIcon from "../../../assets/images/album.png";
 import { NotificationBadge } from "../components/NotificationBadge";
 import { useNotificationsStore } from "../store/notificationsStore";
+import styles from "./Toolbar.module.less";
 
 export function Toolbar(): React.JSX.Element {
   const unlock = useNotificationsStore((s) => s.unlock);
@@ -13,27 +14,40 @@ export function Toolbar(): React.JSX.Element {
   };
 
   const disableInteraction = (): void => {
+    // In dev, keep the window interactive so DevTools (docked or not) can
+    // receive clicks. mouseleave would otherwise turn click-through back on.
+    if (import.meta.env.DEV) {
+      return;
+    }
     void window.mazzo.setMousePassthrough("toolbar", true);
   };
 
   return (
-    <div className="toolbar-shell" onMouseEnter={enableInteraction} onMouseLeave={disableInteraction}>
-      <div className="toolbar-art">
+    <div className={styles.shell} onMouseEnter={enableInteraction} onMouseLeave={disableInteraction}>
+      <div className={`${styles.art} art-stack`}>
         <img
-          className="toolbar-art-image toolbar-main-image"
+          className="art-layer art-layer--interactive"
+          data-layer="board"
           src={boardIcon}
           alt=""
           draggable={false}
           aria-hidden="true"
           // Temporary trigger for manual testing: clicking the board image
           // unlocks the sample achievement so we can watch the badge appear.
-          style={{ pointerEvents: "auto", cursor: "pointer" }}
           onClick={() => void unlock("first-album-photo")}
         />
-        <img className="toolbar-art-image toolbar-main-image" src={mainIcon} alt="" draggable={false} aria-hidden="true" />
+        <img
+          className="art-layer"
+          data-layer="main"
+          src={mainIcon}
+          alt=""
+          draggable={false}
+          aria-hidden="true"
+        />
         <NotificationBadge anchor="toolbar.album">
           <img
-            className="toolbar-art-image toolbar-main-image"
+            className="art-layer"
+            data-layer="album"
             src={albumIcon}
             alt=""
             draggable={false}
@@ -41,7 +55,8 @@ export function Toolbar(): React.JSX.Element {
           />
         </NotificationBadge>
         <img
-          className="toolbar-art-image toolbar-main-image toolbar-setting-image"
+          className="art-layer art-layer--interactive"
+          data-layer="setting"
           src={settingIcon}
           alt="Open settings"
           draggable={false}
