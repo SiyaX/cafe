@@ -1,5 +1,5 @@
 import type { Pet } from "../pet/Pet";
-import type { Bounds } from "../shared/types";
+import type { Bounds } from "../shared";
 import type { System } from "./System";
 
 export class MovementSystem implements System {

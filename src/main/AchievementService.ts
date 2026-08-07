@@ -5,7 +5,7 @@ import {
   ACHIEVEMENT_DEFS,
   EMPTY_ACHIEVEMENT_STATE,
   type AchievementState
-} from "../shared/achievements";
+} from "../shared";
 
 /**
  * Owns achievement state for the whole app.

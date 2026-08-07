@@ -1,6 +1,6 @@
 import type { EventBus } from "../engine/EventBus";
 import type { EngineEvents } from "../engine/createPetEngine";
-import type { Bounds, HorizontalAnchor, PetConfig, Vec2 } from "../shared/types";
+import { AnimationType, type Bounds, type HorizontalAnchor, type PetConfig, type Vec2 } from "../shared";
 import { IdleBehavior } from "./Behaviors/IdleBehavior";
 import { MovingBehavior } from "./Behaviors/MovingBehavior";
 import { StateMachine } from "./StateMachine";
@@ -24,11 +24,25 @@ export class Pet {
       x: bounds.width,
       y: bounds.height
     };
-    this.visualSize = {
-      width: config.radius * 2,
-      height: config.radius * 2
-    };
+    this.visualSize = Pet.computeInitialVisualSize(config);
     this.stateMachine = new StateMachine(this, this.behaviors.idle);
+  }
+
+  private static computeInitialVisualSize(config: PetConfig): Bounds {
+    switch (config.type) {
+      case AnimationType.Circle:
+        return {
+          width: config.radius * 2,
+          height: config.radius * 2
+        };
+      case AnimationType.Sprite:
+        // Provisional square footprint; RenderSystem will refine width based on
+        // the actual texture aspect ratio once assets are loaded.
+        return {
+          width: config.sprite.targetHeight,
+          height: config.sprite.targetHeight
+        };
+    }
   }
 
   update(deltaSeconds: number, bounds: Bounds): void {

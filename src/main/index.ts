@@ -2,8 +2,7 @@ import { app, ipcMain } from "electron";
 import { AchievementService } from "./AchievementService";
 import { ConfigService } from "./ConfigService";
 import { WindowManager } from "./WindowManager";
-import { IPC_CHANNELS } from "../shared/ipc";
-import type { RendererWindowKind, SettingsPatch } from "../shared/types";
+import { IPC_CHANNELS, type RendererWindowKind, type SettingsPatch } from "../shared";
 
 let configService: ConfigService;
 let achievementService: AchievementService;

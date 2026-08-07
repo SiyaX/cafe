@@ -1,4 +1,4 @@
-import type { Bounds } from "../shared/types";
+import type { Bounds } from "../shared";
 import type { Behavior } from "./Behavior";
 import type { Pet } from "./Pet";
 

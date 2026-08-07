@@ -1,8 +1,7 @@
 import { app } from "electron";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { DEFAULT_PET_CONFIG, DEFAULT_SETTINGS } from "../shared/constants";
-import type { AppSettings, PetConfig, SettingsPatch } from "../shared/types";
+import { DEFAULT_PET_CONFIG, DEFAULT_SETTINGS, type AppSettings, type PetConfig, type SettingsPatch } from "../shared";
 
 export class ConfigService {
   private readonly userSettingsPath = join(app.getPath("userData"), "settings.json");

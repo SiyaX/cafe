@@ -1,8 +1,5 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { IPC_CHANNELS } from "../shared/ipc";
-import type { MazzoApi } from "../shared/preload";
-import type { AchievementState } from "../shared/achievements";
-import type { AppSettings } from "../shared/types";
+import { IPC_CHANNELS, type AchievementState, type AppSettings, type MazzoApi } from "../shared";
 
 const api: MazzoApi = {
   getSettings: () => ipcRenderer.invoke(IPC_CHANNELS.settingsGet),
