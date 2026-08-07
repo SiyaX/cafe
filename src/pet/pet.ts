@@ -1,5 +1,5 @@
-import type { EventBus } from "../engine/event-bus";
-import type { EngineEvents } from "../engine/create-pet-engine";
+import type { EventBus } from "@/engine/event-bus";
+import type { EngineEvents } from "@/engine/create-pet-engine";
 import { AnimationType, type Bounds, type HorizontalAnchor, type PetConfig, type Vec2 } from "../shared";
 import { IdleBehavior } from "./Behaviors/idle-behavior";
 import { MovingBehavior } from "./Behaviors/moving-behavior";
