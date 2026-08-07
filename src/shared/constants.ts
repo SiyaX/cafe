@@ -1,4 +1,5 @@
-import type { AppSettings, PetConfig } from "./types";
+import type { AppSettings } from "./types";
+import { AnimationType, type PetConfig } from "./pet";
 
 export const PET_WINDOW_HEIGHT = 220;
 export const TOOLBAR_WIDTH = 300;
@@ -17,7 +18,7 @@ export const DEFAULT_SETTINGS: AppSettings = {
 
 export const DEFAULT_PET_CONFIG: PetConfig = {
   id: "boss",
-  type: "sprite-animated",
+  type: AnimationType.Sprite,
   displayName: "Boss",
   sprite: {
     idle: "boss_sit",

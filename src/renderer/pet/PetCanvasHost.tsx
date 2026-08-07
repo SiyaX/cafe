@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
-import { createPetEngine, type PetEngineRuntime } from "../../engine/createPetEngine";
-import { useSettingsStore } from "../store/settingsStore";
-import styles from "./PetCanvasHost.module.less";
+import { createPetEngine, type PetEngineRuntime } from "../../engine/create-pet-engine";
+import { useSettingsStore } from "../store/setting-store";
+import styles from "./pet-canvas-host.module.less";
 
 export function PetCanvasHost(): React.JSX.Element {
   const hostRef = useRef<HTMLDivElement | null>(null);

@@ -1,6 +1,6 @@
 import type { HorizontalAnchor, PetLayerMode } from "../../shared/types";
-import { useSettingsStore } from "../store/settingsStore";
-import styles from "./SettingsWindow.module.less";
+import { useSettingsStore } from "../store/setting-store";
+import styles from "./setting-window.module.less";
 
 export function SettingsWindow(): React.JSX.Element {
   const settings = useSettingsStore((state) => state.settings);

@@ -1,8 +1,8 @@
 import { Application, Container, Graphics, Sprite, type Texture } from "pixi.js";
-import type { Pet } from "../pet/Pet";
+import type { Pet } from "../pet/pet";
 import { AnimationType, type AppSettings, type SpriteAnimatedPetConfig } from "../shared";
-import type { AssetManager } from "./AssetManager";
-import type { System } from "./System";
+import type { AssetManager } from "./asset-manager";
+import type { System } from "../shared/system";
 
 interface SpriteAnimationState {
   sprite: Sprite;

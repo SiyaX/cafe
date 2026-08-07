@@ -1,4 +1,4 @@
-import type { System } from "./System";
+import type { System } from "../shared/system";
 
 export class Engine {
   private readonly systems: System[] = [];

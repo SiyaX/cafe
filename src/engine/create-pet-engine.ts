@@ -1,10 +1,10 @@
-import { AnimationSystem } from "./AnimationSystem";
-import { AssetManager } from "./AssetManager";
-import { Engine } from "./Engine";
-import { MovementSystem } from "./MovementSystem";
-import { RenderSystem } from "./RenderSystem";
-import { EventBus } from "./EventBus";
-import { Pet } from "../pet/Pet";
+import { AnimationSystem } from "./animation-system";
+import { AssetManager } from "./asset-manager";
+import { Engine } from "./engine";
+import { MovementSystem } from "./movement-system";
+import { RenderSystem } from "./render-system";
+import { EventBus } from "./event-bus";
+import { Pet } from "../pet/pet";
 import type { AppSettings, PetConfig } from "../shared";
 
 export interface EngineEvents {

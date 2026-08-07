@@ -2,9 +2,9 @@ import { useShallow } from "zustand/react/shallow";
 import {
   selectPendingForAnchor,
   useNotificationsStore
-} from "../store/notificationsStore";
+} from "../store/notification-store";
 import type { NotificationAnchor } from "../../shared/achievements";
-import styles from "./NotificationBadge.module.less";
+import styles from "./notification-badge.module.less";
 
 interface NotificationBadgeProps {
   anchor: NotificationAnchor;

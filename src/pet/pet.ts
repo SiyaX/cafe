@@ -1,9 +1,9 @@
-import type { EventBus } from "../engine/EventBus";
-import type { EngineEvents } from "../engine/createPetEngine";
+import type { EventBus } from "../engine/event-bus";
+import type { EngineEvents } from "../engine/create-pet-engine";
 import { AnimationType, type Bounds, type HorizontalAnchor, type PetConfig, type Vec2 } from "../shared";
-import { IdleBehavior } from "./Behaviors/IdleBehavior";
-import { MovingBehavior } from "./Behaviors/MovingBehavior";
-import { StateMachine } from "./StateMachine";
+import { IdleBehavior } from "./Behaviors/idle-behavior";
+import { MovingBehavior } from "./Behaviors/moving-behavior";
+import { StateMachine } from "./state-machine";
 
 export class Pet {
   readonly position: Vec2;

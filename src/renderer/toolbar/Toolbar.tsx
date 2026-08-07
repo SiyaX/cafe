@@ -3,8 +3,8 @@ import mainIcon from "../../../assets/images/main.png";
 import settingIcon from "../../../assets/images/setting.png";
 import albumIcon from "../../../assets/images/album.png";
 import { NotificationBadge } from "../components/NotificationBadge";
-import { useNotificationsStore } from "../store/notificationsStore";
-import styles from "./Toolbar.module.less";
+import { useNotificationsStore } from "../store/notification-store";
+import styles from "./toolbar.module.less";
 
 export function Toolbar(): React.JSX.Element {
   const unlock = useNotificationsStore((s) => s.unlock);

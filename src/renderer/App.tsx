@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { useSettingsStore } from "./store/settingsStore";
-import { useNotificationsStore } from "./store/notificationsStore";
+import { useSettingsStore } from "./store/setting-store";
+import { useNotificationsStore } from "./store/notification-store";
 import { PetCanvasHost } from "./pet/PetCanvasHost";
 import { SettingsWindow } from "./settings/SettingsWindow";
 import { Toolbar } from "./toolbar/Toolbar";

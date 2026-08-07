@@ -1,5 +1,6 @@
 import type { AchievementState } from "./achievements";
-import type { AppSettings, PetConfig, RendererWindowKind, SettingsPatch } from "./types";
+import type { AppSettings, RendererWindowKind, SettingsPatch } from "./types";
+import type { PetConfig } from "./pet";
 
 export interface MazzoApi {
   getSettings: () => Promise<AppSettings>;

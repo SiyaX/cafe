@@ -1,7 +1,7 @@
 import type { Bounds } from "../../shared/types";
-import type { Behavior } from "../Behavior";
-import { randomRange } from "../Behavior";
-import type { Pet } from "../Pet";
+import type { Behavior } from "../behavior";
+import { randomRange } from "../behavior";
+import type { Pet } from "../pet";
 
 export class IdleBehavior implements Behavior {
   readonly name = "idle";

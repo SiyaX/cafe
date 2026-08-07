@@ -1,4 +1,4 @@
-import type { System } from "./System";
+import type { System } from "../shared/system";
 
 export class AnimationSystem implements System {
   readonly name = "AnimationSystem";

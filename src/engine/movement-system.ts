@@ -1,6 +1,6 @@
-import type { Pet } from "../pet/Pet";
+import type { Pet } from "../pet/pet";
 import type { Bounds } from "../shared";
-import type { System } from "./System";
+import type { System } from "../shared/system";
 
 export class MovementSystem implements System {
   readonly name = "MovementSystem";
