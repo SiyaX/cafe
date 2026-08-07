@@ -12,25 +12,6 @@ export interface AppSettings {
   petPosition: PetPositionSettings;
 }
 
-export interface PetConfig {
-  id: string;
-  type: "procedural-circle";
-  displayName: string;
-  radius: number;
-  color: string;
-  movement: {
-    speedPixelsPerSecond: number;
-    idleDurationMs: {
-      min: number;
-      max: number;
-    };
-    movingDurationMs: {
-      min: number;
-      max: number;
-    };
-  };
-}
-
 export interface Vec2 {
   x: number;
   y: number;

@@ -6,11 +6,12 @@ import {
   SETTINGS_WINDOW_WIDTH,
   TOOLBAR_GAP,
   TOOLBAR_HEIGHT,
-  TOOLBAR_WIDTH
-} from "../shared/constants";
-import { IPC_CHANNELS } from "../shared/ipc";
-import type { AchievementState } from "../shared/achievements";
-import type { AppSettings, RendererWindowKind } from "../shared/types";
+  TOOLBAR_WIDTH,
+  IPC_CHANNELS,
+  type AchievementState,
+  type AppSettings, 
+  type RendererWindowKind
+} from "../shared";
 
 export class WindowManager {
   private petWindow: BrowserWindow | null = null;
@@ -68,11 +69,12 @@ export class WindowManager {
   private createPetWindow(): void {
     const settings = this.getSettings();
     const display = screen.getPrimaryDisplay();
+    const workArea = display.workArea;
 
     this.petWindow = new BrowserWindow({
-      x: display.bounds.x,
-      y: display.bounds.y + display.bounds.height - PET_WINDOW_HEIGHT - settings.petPosition.bottomOffset,
-      width: display.bounds.width,
+      x: workArea.x,
+      y: workArea.y + workArea.height - PET_WINDOW_HEIGHT - settings.petPosition.bottomOffset,
+      width: workArea.width,
       height: PET_WINDOW_HEIGHT,
       frame: false,
       transparent: true,
@@ -93,10 +95,11 @@ export class WindowManager {
 
   private createToolbarWindow(): void {
     const display = screen.getPrimaryDisplay();
+    const workArea = display.workArea;
 
     this.toolbarWindow = new BrowserWindow({
-      x: display.bounds.x + display.bounds.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: display.bounds.y + display.bounds.height - TOOLBAR_HEIGHT - TOOLBAR_GAP,
+      x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
+      y: workArea.y + workArea.height - TOOLBAR_HEIGHT - TOOLBAR_GAP,
       width: TOOLBAR_WIDTH,
       height: TOOLBAR_HEIGHT,
       frame: false,
@@ -111,7 +114,11 @@ export class WindowManager {
     });
 
     this.toolbarWindow.setAlwaysOnTop(true, "floating");
-    this.toolbarWindow.setIgnoreMouseEvents(true, { forward: true });
+    // Interactive = receive clicks. `true` means click-through (desktop pet mode).
+    // Keep interactive in dev so docked DevTools can be clicked/scrolled.
+    this.toolbarWindow.setIgnoreMouseEvents(!process.env.VITE_DEV_SERVER_URL, {
+      forward: true
+    });
     this.toolbarWindow.once("ready-to-show", () => this.toolbarWindow?.showInactive());
     this.loadRenderer(this.toolbarWindow, "toolbar");
   }
@@ -122,10 +129,11 @@ export class WindowManager {
     }
 
     const display = screen.getPrimaryDisplay();
+    const workArea = display.workArea;
     this.petWindow.setBounds({
-      x: display.bounds.x,
-      y: display.bounds.y + display.bounds.height - PET_WINDOW_HEIGHT - settings.petPosition.bottomOffset,
-      width: display.bounds.width,
+      x: workArea.x,
+      y: workArea.y + workArea.height - PET_WINDOW_HEIGHT - settings.petPosition.bottomOffset,
+      width: workArea.width,
       height: PET_WINDOW_HEIGHT
     });
     this.applyToolbarBounds(settings);
@@ -137,9 +145,10 @@ export class WindowManager {
     }
 
     const display = screen.getPrimaryDisplay();
+    const workArea = display.workArea;
     this.toolbarWindow.setBounds({
-      x: display.bounds.x + display.bounds.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: display.bounds.y + display.bounds.height - settings.petPosition.bottomOffset - TOOLBAR_HEIGHT - TOOLBAR_GAP,
+      x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
+      y: workArea.y + workArea.height - settings.petPosition.bottomOffset - TOOLBAR_HEIGHT - TOOLBAR_GAP,
       width: TOOLBAR_WIDTH,
       height: TOOLBAR_HEIGHT
     });
@@ -151,7 +160,9 @@ export class WindowManager {
     }
 
     if (settings.petLayerMode === "alwaysAbove") {
-      this.petWindow.setAlwaysOnTop(true, "floating");
+      // Use a higher always-on-top level than the toolbar window (which uses
+      // "normal") so the pet is always painted in front of the toolbar.
+      this.petWindow.setAlwaysOnTop(true, "pop-up-menu");
       return;
     }
 

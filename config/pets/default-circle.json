@@ -1,9 +1,13 @@
 {
-  "id": "default-circle",
-  "type": "procedural-circle",
-  "displayName": "Default Circle",
-  "radius": 42,
-  "color": "#ff6f61",
+  "id": "boss",
+  "type": "sprite-animated",
+  "displayName": "Boss",
+  "sprite": {
+    "idle": "boss_sit",
+    "walk": ["boss_walk1", "boss_walk2"],
+    "frameDurationMs": 220,
+    "targetHeight": 140
+  },
   "movement": {
     "speedPixelsPerSecond": 90,
     "idleDurationMs": {

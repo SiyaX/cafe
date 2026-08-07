@@ -5,7 +5,7 @@ import { MovementSystem } from "./MovementSystem";
 import { RenderSystem } from "./RenderSystem";
 import { EventBus } from "./EventBus";
 import { Pet } from "../pet/Pet";
-import type { AppSettings, PetConfig } from "../shared/types";
+import type { AppSettings, PetConfig } from "../shared";
 
 export interface EngineEvents {
   "pet:state-changed": {
@@ -28,22 +28,20 @@ export async function createPetEngine(
   const eventBus = new EventBus<EngineEvents>();
   const assetManager = new AssetManager(loadPetConfig);
   const petConfig = await assetManager.loadDefaultPetConfig();
-  const pets = Array.from({ length: 2 }, (_, index) => {
-    return new Pet(
+  const pets = [ new Pet(
       {
         ...petConfig,
-        id: `${petConfig.id}-${index + 1}`
+        id: `${petConfig.id}-1`
       },
       eventBus,
       {
         width: host.clientWidth,
         height: host.clientHeight
       }
-    );
-  });
+    ) ] ;
 
   const engine = new Engine();
-  const renderSystem = new RenderSystem(host, pets, settings);
+  const renderSystem = new RenderSystem(host, pets, settings, assetManager);
 
   engine.registerSystem(new MovementSystem(pets, () => ({
     width: host.clientWidth,

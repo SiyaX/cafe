@@ -1,8 +1,8 @@
 import type { AppSettings, PetConfig } from "./types";
 
 export const PET_WINDOW_HEIGHT = 220;
-export const TOOLBAR_WIDTH = 600;
-export const TOOLBAR_HEIGHT = 400;
+export const TOOLBAR_WIDTH = 300;
+export const TOOLBAR_HEIGHT = 200;
 export const TOOLBAR_GAP = 8;
 export const SETTINGS_WINDOW_WIDTH = 420;
 export const SETTINGS_WINDOW_HEIGHT = 360;
@@ -16,11 +16,15 @@ export const DEFAULT_SETTINGS: AppSettings = {
 };
 
 export const DEFAULT_PET_CONFIG: PetConfig = {
-  id: "default-circle",
-  type: "procedural-circle",
-  displayName: "Default Circle",
-  radius: 42,
-  color: "#ff6f61",
+  id: "boss",
+  type: "sprite-animated",
+  displayName: "Boss",
+  sprite: {
+    idle: "boss_sit",
+    walk: ["boss_walk1", "boss_walk2"],
+    frameDurationMs: 220,
+    targetHeight: 80
+  },
   movement: {
     speedPixelsPerSecond: 90,
     idleDurationMs: {
