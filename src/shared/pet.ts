@@ -1,22 +1,20 @@
+import type { Behavior } from "./sprite";
 
 export interface PetMovementConfig {
     speedPixelsPerSecond: number;
-    idleDurationMs: {
-      min: number;
-      max: number;
-    };
-    movingDurationMs: {
+    durationMs: {
       min: number;
       max: number;
     };
   }
   
   export interface PetSpriteConfig {
-    idle: string;
-    walk: string[];
+    textures: string[];
+    enterTextures?: string[];
+    exitTextures?: string[];
     frameDurationMs: number;
-    targetHeight: number;
   }
+
   export enum AnimationType {
     Sprite = "sprite-animated",
     Circle = "procedural-circle",
@@ -26,18 +24,39 @@ export interface PetMovementConfig {
     id: string;
     type: AnimationType.Circle;
     displayName: string;
-    radius: number;
-    color: string;
-    movement: PetMovementConfig;
+    visual: {
+      radius: number;
+      color: string;
+    }
+    states: Record<PetStateType, PetStateConfig>;
   }
   
+  export enum PetStateType {
+    Idle = "idle",
+    Walk = "walk",
+  }
+
+  export interface PetStateConfig {
+    type: PetStateType;
+    sprite: PetSpriteConfig;
+    /** Movement configuration of the behavior */
+    movement: PetMovementConfig;
+    /**
+     * Optional runtime executor. Not present in JSON configs — Pet wires
+     * IdleBehavior / MovingBehavior in code.
+     */
+    behavior?: Behavior;
+  }
+
   export interface SpriteAnimatedPetConfig {
     id: string;
     type: AnimationType.Sprite;
     displayName: string;
-    sprite: PetSpriteConfig;
-    movement: PetMovementConfig;
+    states: Record<PetStateType, PetStateConfig>;
+    visual: {
+      targetHeight: number;
+      targetWidth?: number;
+    }
   }
   
   export type PetConfig = ProceduralCirclePetConfig | SpriteAnimatedPetConfig;
-  

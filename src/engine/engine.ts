@@ -1,5 +1,25 @@
 import type { System } from "../shared/system";
 
+/**
+ * The Engine core
+ * 1. start the systems (movement, sprite, etc)
+ * 2. update the system in order each tick by rAF
+ * ``` text
+ * browser paints / vsync
+ *       │
+ *       ▼
+ *   tick(timestamp)          ← DOMHighResTimeStamp from rAF
+ *       │
+ *       ├─ if !running → bail
+ *       ├─ deltaSeconds = min((now - last) / 1000, 0.1)
+ *       ├─ lastTimestamp = now
+ *       ├─ for each system: system.update(deltaSeconds)
+ *       │     MovementSystem  → move pets
+ *       │     AnimationSystem → (placeholder)
+ *       │     RenderSystem    → sync Pixi sprites to pet state
+ *       └─ requestAnimationFrame(this.tick)  → next frame
+ * ```
+ */
 export class Engine {
   private readonly systems: System[] = [];
   private animationFrameId: number | null = null;
@@ -37,6 +57,13 @@ export class Engine {
     this.animationFrameId = null;
   }
 
+  /**
+   * engine render tick
+   * lastTimestamp stores the last timestamp of the previous tick
+   * deltaSeconds is the time elapsed since the last tick, capped at 0.1 seconds
+   * @param timestamp 
+   * @returns 
+   */
   private readonly tick = (timestamp: number): void => {
     if (!this.running) {
       return;

@@ -1,18 +1,14 @@
 import { Application, Container, Graphics, Sprite, type Texture } from "pixi.js";
 import type { Pet } from "@/engine/pet";
-import { AnimationType, type AppSettings, type SpriteAnimatedPetConfig } from "../shared";
+import {
+  AnimationType,
+  PetStateType,
+  type AppSettings,
+  type SpriteAnimatedPetConfig,
+  type SpriteAnimationState
+} from "@/shared";
 import type { AssetManager } from "./asset-manager";
 import type { System } from "../shared/system";
-
-interface SpriteAnimationState {
-  sprite: Sprite;
-  idleTexture: Texture;
-  walkTextures: Texture[];
-  frameDurationSeconds: number;
-  frameIndex: number;
-  elapsedSeconds: number;
-  targetHeight: number;
-}
 
 export class RenderSystem implements System {
   readonly name = "RenderSystem";
@@ -110,11 +106,11 @@ export class RenderSystem implements System {
     if (pet.config.type !== "procedural-circle") {
       throw new Error("Expected procedural-circle config");
     }
-    const radius = pet.config.radius;
+    const radius = pet.config.visual.radius;
 
     return new Graphics()
       .circle(-radius, -radius, radius)
-      .fill(pet.config.color)
+      .fill(pet.config.visual.color)
       .circle(-radius - radius * 0.32, -radius - radius * 0.18, radius * 0.16)
       .circle(-radius + radius * 0.32, -radius - radius * 0.18, radius * 0.16)
       .fill("#172026")
@@ -126,34 +122,34 @@ export class RenderSystem implements System {
    * Create a display container for a sprite-animated pet.
    */
   private async createSpriteAnimated(pet: Pet, config: SpriteAnimatedPetConfig): Promise<Container> {
-    const { sprite: spriteConfig } = config;
-    const [idleTexture, ...walkTextures] = await Promise.all([
-      this.assetManager.loadSpriteTexture(spriteConfig.idle),
-      ...spriteConfig.walk.map((key) => this.assetManager.loadSpriteTexture(key))
-    ]);
+    const { states } = config;
+    const idleConfig = states[PetStateType.Idle];
+    const walkConfig = states[PetStateType.Walk];
+    const idleTextures = await Promise.all(idleConfig.sprite.textures.map((texture) => this.assetManager.loadSpriteTexture(texture)));
+    const walkTextures = await Promise.all(walkConfig.sprite.textures.map((texture) => this.assetManager.loadSpriteTexture(texture)));
 
     // Wrap the sprite in a container so we can freely use container.scale.x for
     // horizontal flipping while sprite.scale is reserved for per-texture
     // aspect-preserving normalization.
     const wrapper = new Container();
-    const sprite = new Sprite(idleTexture);
+    const sprite = new Sprite(idleTextures[0]);
     // Anchor so that (0,0) is the bottom-center of the pet, matching pet.position.
     sprite.anchor.set(0.5, 1);
     wrapper.addChild(sprite);
 
-    const targetHeight = spriteConfig.targetHeight;
-    RenderSystem.applyAspectPreservingScale(sprite, idleTexture, targetHeight);
+    const targetHeight = config.visual.targetHeight;
+    RenderSystem.applyAspectPreservingScale(sprite, idleTextures[0], targetHeight);
 
     pet.setVisualSize({
-      width: (idleTexture.width / idleTexture.height) * targetHeight,
+      width: (idleTextures[0].width / idleTextures[0].height) * targetHeight,
       height: targetHeight
     });
 
     this.spriteStates.set(pet, {
       sprite,
-      idleTexture,
+      idleTextures,
       walkTextures,
-      frameDurationSeconds: Math.max(spriteConfig.frameDurationMs, 16) / 1000,
+      frameDurationSeconds: Math.max(idleConfig.sprite.frameDurationMs, 16) / 1000,
       frameIndex: 0,
       elapsedSeconds: 0,
       targetHeight
@@ -186,7 +182,7 @@ export class RenderSystem implements System {
     };
 
     if (petState !== "moving" || state.walkTextures.length === 0) {
-      setTexture(state.idleTexture);
+      setTexture(state.idleTextures[0]);
       state.elapsedSeconds = 0;
       state.frameIndex = 0;
       return;

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { createPetEngine, type PetEngineRuntime } from "@/engine/create-pet-engine";
+import { createPetEngine, type PetEngineRuntime } from "@/engine/pet";
 import { useSettingsStore } from "@/renderer/store/setting-store";
 import styles from "./pet-canvas-host.module.less";
 

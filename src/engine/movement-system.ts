@@ -13,7 +13,7 @@ export class MovementSystem implements System {
   update(deltaSeconds: number): void {
     const bounds = this.getBounds();
     for (const pet of this.pets) {
-      pet.update(deltaSeconds, bounds);
+      pet.updateMovement(deltaSeconds, bounds);
     }
   }
 }

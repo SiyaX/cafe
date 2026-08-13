@@ -1,5 +1,5 @@
 import type { Bounds } from "@/shared";
-import type { Behavior } from "@/engine/behavior";
+import type { Behavior } from "@/shared/sprite";
 import type { Pet } from "@/engine/pet/pet";
 
 export class StateMachine {

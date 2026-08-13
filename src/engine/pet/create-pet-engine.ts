@@ -1,24 +1,12 @@
-import { AnimationSystem } from "./animation-system";
-import { AssetManager } from "./asset-manager";
-import { Engine } from "./engine";
-import { MovementSystem } from "./movement-system";
-import { RenderSystem } from "./render-system";
-import { EventBus } from "./event-bus";
-import { Pet } from "@/engine/pet";
-import type { AppSettings, PetConfig } from "../shared";
-
-export interface EngineEvents {
-  "pet:state-changed": {
-    petId: string;
-    state: string;
-  };
-}
-
-export interface PetEngineRuntime {
-  engine: Engine;
-  renderSystem: RenderSystem;
-  eventBus: EventBus<EngineEvents>;
-}
+import { AnimationSystem } from "../animation-system";
+import { AssetManager } from "../asset-manager";
+import { Engine } from "../engine";
+import { MovementSystem } from "../movement-system";
+import { RenderSystem } from "../render-system";
+import { EventBus } from "../event-bus";
+import { Pet } from "./pet";
+import type { AppSettings, PetConfig } from "@/shared";
+import type{ EngineEvents, PetEngineRuntime } from "./types";
 
 export async function createPetEngine(
   host: HTMLElement,
@@ -43,6 +31,7 @@ export async function createPetEngine(
   const engine = new Engine();
   const renderSystem = new RenderSystem(host, pets, settings, assetManager);
 
+  // register the systems, order matters
   engine.registerSystem(new MovementSystem(pets, () => ({
     width: host.clientWidth,
     height: host.clientHeight

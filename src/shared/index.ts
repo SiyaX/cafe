@@ -4,3 +4,4 @@ export * from "./achievements";
 export * from "./constants";
 export * from "./ipc";
 export * from "./preload";
+export * from "./sprite";

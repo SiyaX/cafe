@@ -1,16 +1,17 @@
-import type { Bounds } from "@/shared";
-import { randomRange, type Behavior } from "@/engine/behavior";
+import { type Bounds, type Behavior, PetStateType } from "@/shared";
 import type { Pet } from "@/engine/pet/pet";
+import { randomRange } from "@/utils";
 
 export class MovingBehavior implements Behavior {
-  readonly name = "moving";
+  readonly name = PetStateType.Walk;
   private remainingSeconds = 0;
 
   enter(pet: Pet): void {
     const direction = Math.random() > 0.5 ? 1 : -1;
-    pet.velocity.x = pet.config.movement.speedPixelsPerSecond * direction;
+    const { movement } = pet.config.states[this.name];
+    pet.velocity.x = movement.speedPixelsPerSecond * direction;
     this.remainingSeconds =
-      randomRange(pet.config.movement.movingDurationMs.min, pet.config.movement.movingDurationMs.max) / 1000;
+      randomRange(movement.durationMs.min, movement.durationMs.max) / 1000;
   }
 
   update(pet: Pet, deltaSeconds: number, bounds: Bounds): void {
@@ -26,7 +27,7 @@ export class MovingBehavior implements Behavior {
     }
 
     if (this.remainingSeconds <= 0) {
-      pet.stateMachine.transitionTo(pet.behaviors.idle);
+      pet.stateMachine.transitionTo(pet.states.idle);
     }
   }
 }

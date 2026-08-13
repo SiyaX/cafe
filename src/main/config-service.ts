@@ -31,8 +31,8 @@ export class ConfigService {
 
   loadPetConfig(): PetConfig {
     const bundledPath = app.isPackaged
-      ? join(process.resourcesPath, "config", "pets", "default-circle.json")
-      : join(process.cwd(), "config", "pets", "default-circle.json");
+      ? join(process.resourcesPath, "config", "pets", "pet-boss.json")
+      : join(process.cwd(), "config", "pets", "pet-boss.json");
 
     return this.readJsonFile<PetConfig>(bundledPath, DEFAULT_PET_CONFIG);
   }
