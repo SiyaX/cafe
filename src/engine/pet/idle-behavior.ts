@@ -1,10 +1,10 @@
 import { PetStateType, type Bounds } from "@/shared";
-import { type Behavior } from "@/shared/sprite";
+import { type PetBehavior } from "@/shared/sprite";
 import type { Pet } from "@/engine/pet/pet";
 import { randomRange } from "@/utils";
 
-export class IdleBehavior implements Behavior {
-  readonly name = "idle";
+export class IdleBehavior implements PetBehavior {
+  readonly name = PetStateType.Idle;
   private remainingSeconds = 0;
 
   enter(pet: Pet): void {

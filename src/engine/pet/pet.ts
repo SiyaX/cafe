@@ -1,6 +1,6 @@
 import type { EventBus } from "../event-bus";
 import type { EngineEvents } from "./types";
-import { AnimationType, type Behavior, PetStateType, type Bounds, type HorizontalAnchor, type PetConfig, type Vec2 } from "@/shared";
+import { AnimationType, PetStateType, type Bounds, type HorizontalAnchor, type PetConfig, type Vec2, PetBehavior } from "@/shared";
 import { IdleBehavior } from "./idle-behavior";
 import { MovingBehavior } from "./moving-behavior";
 import { StateMachine } from "../state-machine";
@@ -9,7 +9,7 @@ export class Pet {
   readonly position: Vec2;
   readonly velocity: Vec2 = { x: 0, y: 0 };
   visualSize: Bounds;
-  readonly states: Record<PetStateType, Behavior> = {
+  readonly states: Record<PetStateType, PetBehavior> = {
     [PetStateType.Idle]: new IdleBehavior(),
     [PetStateType.Walk]: new MovingBehavior()
   };

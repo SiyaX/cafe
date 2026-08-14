@@ -181,7 +181,7 @@ export class RenderSystem implements System {
       }
     };
 
-    if (petState !== "moving" || state.walkTextures.length === 0) {
+    if (petState !== PetStateType.Walk || state.walkTextures.length === 0) {
       setTexture(state.idleTextures[0]);
       state.elapsedSeconds = 0;
       state.frameIndex = 0;

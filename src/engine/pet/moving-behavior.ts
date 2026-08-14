@@ -1,8 +1,8 @@
-import { type Bounds, type Behavior, PetStateType } from "@/shared";
+import { type Bounds, type PetBehavior, PetStateType } from "@/shared";
 import type { Pet } from "@/engine/pet/pet";
 import { randomRange } from "@/utils";
 
-export class MovingBehavior implements Behavior {
+export class MovingBehavior implements PetBehavior {
   readonly name = PetStateType.Walk;
   private remainingSeconds = 0;
 

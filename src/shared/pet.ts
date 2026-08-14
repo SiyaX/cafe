@@ -1,4 +1,4 @@
-import type { Behavior } from "./sprite";
+import type { PetBehavior } from "./sprite";
 
 export interface PetMovementConfig {
     speedPixelsPerSecond: number;
@@ -45,7 +45,7 @@ export interface PetMovementConfig {
      * Optional runtime executor. Not present in JSON configs — Pet wires
      * IdleBehavior / MovingBehavior in code.
      */
-    behavior?: Behavior;
+    behavior?: PetBehavior;
   }
 
   export interface SpriteAnimatedPetConfig {
