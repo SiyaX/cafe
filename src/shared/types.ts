@@ -27,4 +27,10 @@ export interface SettingsPatch {
   petPosition?: Partial<PetPositionSettings>;
 }
 
-export type RendererWindowKind = "pet" | "toolbar" | "settings";
+export type RendererWindowKind = "pet" | "toolbar" | "settings" | "reward";
+
+/** Payload sent to the fullscreen reward overlay window. */
+export interface RevealedReward {
+  src: string;
+  displayName: string;
+}

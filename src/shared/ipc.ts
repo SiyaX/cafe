@@ -9,4 +9,8 @@ export const IPC_CHANNELS = {
   achievementsChanged: "achievements:changed",
   achievementUnlock: "achievement:unlock",
   achievementMarkSeen: "achievement:mark-seen",
+  rewardReveal: "reward:reveal",
+  rewardDismiss: "reward:dismiss",
+  rewardGet: "reward:get",
+  rewardChanged: "reward:changed"
 } as const;

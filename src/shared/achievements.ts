@@ -22,6 +22,7 @@ export interface AchievementDef {
   displayName: string;
   description: string;
   anchor: NotificationAnchor;
+  rewards: string[];
   triggers: string[];   // just for memorizing
 }
 
@@ -52,6 +53,7 @@ export const ACHIEVEMENT_DEFS: Record<string, AchievementDef> = {
     displayName: "第一份回忆",
     description: "你将第一份回忆保存到了相册中。",
     anchor: "toolbar.album",
+    rewards: ["boss_1"],
     triggers: [
       "click on boss",
     ]

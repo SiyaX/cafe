@@ -1,0 +1,64 @@
+@import (reference) "../../styles/tokens.less";
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgb(18 24 28 / 42%);
+  cursor: pointer;
+  animation: reward-reveal-fade 180ms ease-out;
+}
+
+.polaroid {
+  width: 50vw;
+  max-height: 90vh;
+  margin: 0;
+  padding: 12px 12px 20px;
+  background: #fff;
+  box-shadow: 0 16px 48px rgb(18 24 28 / 32%);
+  transform: rotate(-1.5deg);
+  animation: reward-reveal-pop 260ms ease-out;
+  pointer-events: none;
+
+  img {
+    display: block;
+    width: 100%;
+    max-height: calc(90vh - 52px);
+    object-fit: contain;
+    background: @color-surface-alt;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    color: @color-ink;
+    font-size: 18px;
+    font-weight: 650;
+    line-height: 1.3;
+    text-align: center;
+  }
+}
+
+@keyframes reward-reveal-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes reward-reveal-pop {
+  0% {
+    transform: rotate(-1.5deg) scale(0.86);
+    opacity: 0;
+  }
+  100% {
+    transform: rotate(-1.5deg) scale(1);
+    opacity: 1;
+  }
+}

@@ -2,7 +2,12 @@ import { app, ipcMain } from "electron";
 import { AchievementService } from "./achievement-service";
 import { ConfigService } from "./config-service";
 import { WindowManager } from "./window-manager";
-import { IPC_CHANNELS, type RendererWindowKind, type SettingsPatch } from "../shared";
+import {
+  IPC_CHANNELS,
+  type RendererWindowKind,
+  type RevealedReward,
+  type SettingsPatch
+} from "../shared";
 
 let configService: ConfigService;
 let achievementService: AchievementService;
@@ -63,4 +68,11 @@ function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.achievementMarkSeen, (_event, id: string) =>
     achievementService.markSeen(id)
   );
+  ipcMain.handle(IPC_CHANNELS.rewardReveal, (_event, reward: RevealedReward) => {
+    windowManager.openRewardReveal(reward);
+  });
+  ipcMain.handle(IPC_CHANNELS.rewardDismiss, () => {
+    windowManager.dismissRewardReveal();
+  });
+  ipcMain.handle(IPC_CHANNELS.rewardGet, () => windowManager.getRevealedReward());
 }

@@ -1,5 +1,10 @@
 import type { AchievementState } from "./achievements";
-import type { AppSettings, RendererWindowKind, SettingsPatch } from "./types";
+import type {
+  AppSettings,
+  RendererWindowKind,
+  RevealedReward,
+  SettingsPatch
+} from "./types";
 import type { PetConfig } from "./pet";
 
 export interface MazzoApi {
@@ -13,4 +18,8 @@ export interface MazzoApi {
   onAchievementsChanged: (listener: (state: AchievementState) => void) => () => void;
   unlockAchievement: (id: string) => Promise<AchievementState>;
   markAchievementSeen: (id: string) => Promise<AchievementState>;
+  revealReward: (reward: RevealedReward) => Promise<void>;
+  dismissReward: () => Promise<void>;
+  getRevealedReward: () => Promise<RevealedReward | null>;
+  onRewardChanged: (listener: (reward: RevealedReward | null) => void) => () => void;
 }

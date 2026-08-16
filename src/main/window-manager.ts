@@ -9,14 +9,17 @@ import {
   TOOLBAR_WIDTH,
   IPC_CHANNELS,
   type AchievementState,
-  type AppSettings, 
-  type RendererWindowKind
+  type AppSettings,
+  type RendererWindowKind,
+  type RevealedReward
 } from "../shared";
 
 export class WindowManager {
   private petWindow: BrowserWindow | null = null;
   private toolbarWindow: BrowserWindow | null = null;
   private settingsWindow: BrowserWindow | null = null;
+  private rewardWindow: BrowserWindow | null = null;
+  private revealedReward: RevealedReward | null = null;
 
   constructor(private readonly getSettings: () => AppSettings) {}
 
@@ -54,6 +57,7 @@ export class WindowManager {
   applySettings(settings: AppSettings): void {
     this.applyPetBounds(settings);
     this.applyLayerMode(settings);
+    this.applyRewardBounds();
     this.broadcastSettings(settings);
   }
 
@@ -64,6 +68,30 @@ export class WindowManager {
     }
 
     target.setIgnoreMouseEvents(ignore, { forward: true });
+  }
+
+  getRevealedReward(): RevealedReward | null {
+    return this.revealedReward;
+  }
+
+  openRewardReveal(reward: RevealedReward): void {
+    this.revealedReward = reward;
+    if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
+      this.applyRewardBounds();
+      this.sendReward();
+      this.rewardWindow.show();
+      this.rewardWindow.focus();
+      return;
+    }
+    this.createRewardWindow();
+  }
+
+  dismissRewardReveal(): void {
+    this.revealedReward = null;
+    this.sendReward();
+    if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
+      this.rewardWindow.hide();
+    }
   }
 
   private createPetWindow(): void {
@@ -122,6 +150,62 @@ export class WindowManager {
     });
     this.toolbarWindow.once("ready-to-show", () => this.toolbarWindow?.showInactive());
     this.loadRenderer(this.toolbarWindow, "toolbar");
+  }
+
+  private createRewardWindow(): void {
+    const workArea = screen.getPrimaryDisplay().workArea;
+
+    this.rewardWindow = new BrowserWindow({
+      x: workArea.x,
+      y: workArea.y,
+      width: workArea.width,
+      height: workArea.height,
+      frame: false,
+      transparent: true,
+      resizable: false,
+      movable: false,
+      maximizable: false,
+      fullscreenable: false,
+      hasShadow: false,
+      skipTaskbar: true,
+      focusable: true,
+      show: false,
+      webPreferences: this.webPreferences()
+    });
+
+    // Above pet (`pop-up-menu`) and toolbar (`floating`) so the polaroid is visible.
+    this.rewardWindow.setAlwaysOnTop(true, "screen-saver");
+    this.rewardWindow.once("ready-to-show", () => {
+      this.sendReward();
+      this.rewardWindow?.show();
+      this.rewardWindow?.focus();
+    });
+    this.rewardWindow.on("closed", () => {
+      this.rewardWindow = null;
+      this.revealedReward = null;
+    });
+    this.loadRenderer(this.rewardWindow, "reward");
+  }
+
+  private applyRewardBounds(): void {
+    if (!this.rewardWindow || this.rewardWindow.isDestroyed()) {
+      return;
+    }
+
+    const workArea = screen.getPrimaryDisplay().workArea;
+    this.rewardWindow.setBounds({
+      x: workArea.x,
+      y: workArea.y,
+      width: workArea.width,
+      height: workArea.height
+    });
+  }
+
+  private sendReward(): void {
+    if (!this.rewardWindow || this.rewardWindow.isDestroyed()) {
+      return;
+    }
+    this.rewardWindow.webContents.send(IPC_CHANNELS.rewardChanged, this.revealedReward);
   }
 
   private applyPetBounds(settings: AppSettings): void {
@@ -214,6 +298,9 @@ export class WindowManager {
     }
     if (windowKind === "toolbar") {
       return this.toolbarWindow;
+    }
+    if (windowKind === "reward") {
+      return this.rewardWindow;
     }
     return this.settingsWindow;
   }

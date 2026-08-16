@@ -5,6 +5,7 @@ import { useNotificationsStore } from "./store/notification-store";
 import { PetCanvasHost } from "./window/pet";
 import { SettingsWindow } from "./settings/SettingsWindow";
 import { Toolbar } from "./window/toolbar";
+import { RewardOverlayHost } from "./window/reward";
 import type { RendererWindowKind } from "@/shared";
 import "./styles/global.less";
 
@@ -16,7 +17,7 @@ function App(): React.JSX.Element {
   const setAchievements = useNotificationsStore((state) => state.setAchievements);
   const windowKind = useMemo<RendererWindowKind>(() => {
     const value = new URLSearchParams(window.location.search).get("window");
-    if (value === "settings" || value === "toolbar" || value === "pet") {
+    if (value === "settings" || value === "toolbar" || value === "pet" || value === "reward") {
       return value;
     }
     return "settings";
@@ -52,6 +53,10 @@ function App(): React.JSX.Element {
 
   if (windowKind === "toolbar") {
     return <Toolbar />;
+  }
+
+  if (windowKind === "reward") {
+    return <RewardOverlayHost />;
   }
 
   return <SettingsWindow />;

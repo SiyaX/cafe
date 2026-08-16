@@ -1,5 +1,11 @@
 import { contextBridge, ipcRenderer } from "electron";
-import { IPC_CHANNELS, type AchievementState, type AppSettings, type MazzoApi } from "../shared";
+import {
+  IPC_CHANNELS,
+  type AchievementState,
+  type AppSettings,
+  type MazzoApi,
+  type RevealedReward
+} from "../shared";
 
 const api: MazzoApi = {
   getSettings: () => ipcRenderer.invoke(IPC_CHANNELS.settingsGet),
@@ -20,7 +26,16 @@ const api: MazzoApi = {
     return () => ipcRenderer.removeListener(IPC_CHANNELS.achievementsChanged, handler);
   },
   unlockAchievement: (id) => ipcRenderer.invoke(IPC_CHANNELS.achievementUnlock, id),
-  markAchievementSeen: (id) => ipcRenderer.invoke(IPC_CHANNELS.achievementMarkSeen, id)
+  markAchievementSeen: (id) => ipcRenderer.invoke(IPC_CHANNELS.achievementMarkSeen, id),
+  revealReward: (reward) => ipcRenderer.invoke(IPC_CHANNELS.rewardReveal, reward),
+  dismissReward: () => ipcRenderer.invoke(IPC_CHANNELS.rewardDismiss),
+  getRevealedReward: () => ipcRenderer.invoke(IPC_CHANNELS.rewardGet),
+  onRewardChanged: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, reward: RevealedReward | null) =>
+      listener(reward);
+    ipcRenderer.on(IPC_CHANNELS.rewardChanged, handler);
+    return () => ipcRenderer.removeListener(IPC_CHANNELS.rewardChanged, handler);
+  }
 };
 
 contextBridge.exposeInMainWorld("mazzo", api);
