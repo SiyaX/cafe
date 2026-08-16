@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import boardIcon from "@assets/images/board.png";
 import mainIcon from "@assets/images/main.png";
 import settingIcon from "@assets/images/setting.png";
@@ -6,6 +7,7 @@ import { NotificationBadge } from "@/renderer/components/NotificationBadge";
 import styles from "./toolbar.module.less";
 
 export function Toolbar(): React.JSX.Element {
+  const artRef = useRef<HTMLDivElement | null>(null);
 
   const enableInteraction = (): void => {
     void window.mazzo.setMousePassthrough("toolbar", false);
@@ -20,41 +22,24 @@ export function Toolbar(): React.JSX.Element {
     void window.mazzo.setMousePassthrough("toolbar", true);
   };
 
+
   return (
     <div className={styles.shell} onMouseEnter={enableInteraction} onMouseLeave={disableInteraction}>
-      <div className={`${styles.art} art-stack`}>
-        <img
-          className="art-layer art-layer--interactive"
-          data-layer="board"
-          src={boardIcon}
-          alt=""
-          draggable={false}
-          aria-hidden="true"
-        />
-        <img
-          className="art-layer"
-          data-layer="main"
-          src={mainIcon}
-          alt=""
-          draggable={false}
-          aria-hidden="true"
-        />
-        <NotificationBadge anchor="toolbar.album">
-          <img
-            className="art-layer"
-            data-layer="album"
-            src={albumIcon}
-            alt=""
-            draggable={false}
-            aria-hidden="true"
-          />
-        </NotificationBadge>
-        <img
+      <div ref={artRef} className={`${styles.art} art-stack`}>
+        <div className="art-layer art-layer--interactive" data-layer="board">
+          <img src={boardIcon} alt="" draggable={false} aria-hidden="true" />
+        </div>
+        <div className="art-layer art-layer--base" data-layer="main">
+          <img src={mainIcon} alt="" draggable={false} aria-hidden="true" />
+        </div>
+        <div className="art-layer" data-layer="album">
+          <NotificationBadge anchor="toolbar.album">
+            <img src={albumIcon} alt="" draggable={false} aria-hidden="true" />
+          </NotificationBadge>
+        </div>
+        <div
           className="art-layer art-layer--interactive"
           data-layer="setting"
-          src={settingIcon}
-          alt="Open settings"
-          draggable={false}
           role="button"
           tabIndex={0}
           onClick={() => window.mazzo.openSettings()}
@@ -64,7 +49,9 @@ export function Toolbar(): React.JSX.Element {
               window.mazzo.openSettings();
             }
           }}
-        />
+        >
+          <img src={settingIcon} alt="Open settings" draggable={false} />
+        </div>
       </div>
     </div>
   );

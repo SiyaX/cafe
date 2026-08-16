@@ -40,39 +40,53 @@ input {
 // Reusable layered-art system (kept global so any component can reuse it)
 // ------------------------------------------------------------------
 // `.art-stack` is any group that stacks images on top of each other.
-// Each `.art-layer` fills the group and is fine-tuned per-image with
-// CSS variables, so one image can be nudged/scaled relative to the
-// others without touching the rest. Reuse anywhere by adding the two
-// classes and overriding the variables per layer.
+// `.art-layer` is a positioning wrapper: --layer-x / --layer-y are
+// absolute pixel offsets in the stack (from the bottom-right anchor)
+// and do not change when the image is scaled.
+// The inner `img` owns --layer-scale (zoom of the PNG's intrinsic size).
 //
-// Tunable per layer (all optional, defaults keep the old behaviour):
-//   --layer-anchor  object-position within the layer   (right bottom)
-//   --layer-x       horizontal nudge                    (0)
-//   --layer-y       vertical nudge                       (0)
-//   --layer-scale   scale about the anchor corner        (1)
+// One in-flow `.art-layer--base` sizes the stack; the rest overlay it.
+//
+// Tunable per layer (all optional):
+//   --layer-x       horizontal nudge in stack pixels     (0)
+//   --layer-y       vertical nudge in stack pixels       (0)
+//   --layer-scale   zoom of the inner image              (1)
 //   --layer-z       stacking order                        (1)
 .art-stack {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: max-content;
+  height: max-content;
 }
 
 .art-layer {
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: var(--layer-anchor, right bottom);
-  transform: translate(var(--layer-x, 0), var(--layer-y, 0)) scale(var(--layer-scale, 1));
-  transform-origin: right bottom;
+  right: 0;
+  bottom: 0;
+  width: max-content;
+  height: max-content;
+  // Applied on the wrapper, after the inner image has been scaled, so
+  // 1px of --layer-x / --layer-y is always 1 CSS pixel in the stack.
+  transform: translate(var(--layer-x, 0), var(--layer-y, 0));
   z-index: var(--layer-z, 1);
-  pointer-events: none;
-  user-select: none;
+}
+
+.art-layer img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  zoom: var(--layer-scale, 1);
+}
+
+// In-flow sizer: the stack shrink-wraps this layer's (scaled) box.
+.art-layer--base {
+  position: relative;
+  right: auto;
+  bottom: auto;
 }
 
 .art-layer--interactive {
   pointer-events: auto;
-  cursor: pointer;
+  cursor: auto;
 }

@@ -13,41 +13,35 @@
 
 .art {
   position: relative;
-  width: 100%;
-  height: 100%;
+  width: max-content;
+  height: max-content;
   flex: 0 0 auto;
 
-  // Per-image placement inside the toolbar group. These target the global
-  // `.art-layer` system (see styles/global.less), so we wrap them in
-  // `:global(...)` to opt out of module scoping. Adjust to move an
-  // individual image relative to the others.
+  // Per-image placement inside the toolbar group.
+  // `.art-layer` system (see styles/global.less)
   :global(.art-layer[data-layer="board"]) {
     --layer-z: 2;
-    --layer-x: 30px;
-    --layer-y: -55px;
+    --layer-scale: 0.25;
+    --layer-y: -110px;
+    --layer-x: -0px;
   }
 
   :global(.art-layer[data-layer="main"]) {
     --layer-z: 2;
+    --layer-scale: 0.25;
   }
 
   :global(.art-layer[data-layer="album"]) {
-    --layer-z: 2;
-    --layer-y: -65px;
-    --layer-x: 10px;
+    --layer-z: 3;
+    --layer-y: -140px;
+    --layer-x: -50px;
+    --layer-scale: 0.25;
   }
 
   :global(.art-layer[data-layer="setting"]) {
     --layer-z: 3;
-    --layer-y: -80px;
-    --layer-x: 70px;
-  }
-
-  // A notification anchor placed directly inside the toolbar art should
-  // overlay the whole group. Selected by attribute so we don't have to
-  // reach into the NotificationBadge module's scoped class name.
-  > [data-anchor] {
-    position: absolute;
-    inset: 0;
+    --layer-y: -180px;
+    --layer-x: -10px;
+    --layer-scale: 0.25;
   }
 }

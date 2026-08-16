@@ -127,7 +127,7 @@ export class WindowManager {
 
     this.toolbarWindow = new BrowserWindow({
       x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: workArea.y + workArea.height - TOOLBAR_HEIGHT - TOOLBAR_GAP,
+      y: workArea.y + workArea.height - TOOLBAR_HEIGHT,
       width: TOOLBAR_WIDTH,
       height: TOOLBAR_HEIGHT,
       frame: false,

@@ -3,7 +3,7 @@ import { AnimationType, PetStateType, type PetConfig } from "./pet";
 
 export const PET_WINDOW_HEIGHT = 220;
 export const TOOLBAR_WIDTH = 300;
-export const TOOLBAR_HEIGHT = 200;
+export const TOOLBAR_HEIGHT = 300;
 export const TOOLBAR_GAP = 8;
 export const SETTINGS_WINDOW_WIDTH = 420;
 export const SETTINGS_WINDOW_HEIGHT = 360;
