@@ -7,6 +7,15 @@ export interface EngineEvents {
       petId: string;
       state: string;
     };
+    "pet:clicked": {
+      petId: string;
+    };
+    "pet:pointer-enter": {
+      petId: string;
+    };
+    "pet:pointer-leave": {
+      petId: string;
+    };
   }
   
   export interface PetEngineRuntime {

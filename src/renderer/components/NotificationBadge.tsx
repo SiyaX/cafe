@@ -25,6 +25,7 @@ export function NotificationBadge({ anchor, children }: NotificationBadgeProps):
   const hasBadge = pending.length > 0;
 
   const handleAck = (event: React.MouseEvent): void => {
+    console.log("notification badge handle ack", pending);
     event.stopPropagation();
     for (const item of pending) {
       void markSeen(item.id);

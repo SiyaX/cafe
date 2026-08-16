@@ -1,5 +1,6 @@
-import { Application, Container, Graphics, Sprite, type Texture } from "pixi.js";
+import { Application, Container, Graphics, Rectangle, Sprite, type Texture } from "pixi.js";
 import type { Pet } from "@/engine/pet";
+import type { EngineEvents } from "@/engine/pet/types";
 import {
   AnimationType,
   PetStateType,
@@ -8,12 +9,14 @@ import {
   type SpriteAnimationState
 } from "@/shared";
 import type { AssetManager } from "./asset-manager";
+import type { EventBus } from "./event-bus";
 import type { System } from "../shared/system";
 
 export class RenderSystem implements System {
   readonly name = "RenderSystem";
 
   private app: Application | null = null;
+  /** Bumped on every stop() so an in-flight start() can bail after awaits. */
   private readonly petContainers = new Map<Pet, Container>();
   private readonly spriteStates = new Map<Pet, SpriteAnimationState>();
 
@@ -21,10 +24,12 @@ export class RenderSystem implements System {
     private readonly host: HTMLElement,
     private readonly pets: Pet[],
     private settings: AppSettings,
-    private readonly assetManager: AssetManager
+    private readonly assetManager: AssetManager,
+    private readonly eventBus: EventBus<EngineEvents>
   ) {}
 
   async start(): Promise<void> {
+
     this.app = new Application();
     await this.app.init({
       resizeTo: this.host,
@@ -39,13 +44,33 @@ export class RenderSystem implements System {
     for (const pet of this.pets) {
       const petContainer = new Container();
       const display = await this.createPetDisplay(pet);
+
       petContainer.addChild(display);
+      this.enablePetInteraction(pet, petContainer);
       this.petContainers.set(pet, petContainer);
       this.app.stage.addChild(petContainer);
     }
 
     this.applySettings(this.settings);
     this.update(0);
+  }
+
+  private enablePetInteraction(pet: Pet, petContainer: Container): void {
+    // Pet position is bottom-center; match hit area to the visual footprint.
+    const { width, height } = pet.visualSize;
+    petContainer.eventMode = "static";
+    petContainer.cursor = "pointer";
+    petContainer.hitArea = new Rectangle(-width / 2, -height, width, height);
+
+    petContainer.on("pointertap", () => {
+      this.eventBus.emit("pet:clicked", { petId: pet.config.id });
+    });
+    petContainer.on("pointerover", () => {
+      this.eventBus.emit("pet:pointer-enter", { petId: pet.config.id });
+    });
+    petContainer.on("pointerout", () => {
+      this.eventBus.emit("pet:pointer-leave", { petId: pet.config.id });
+    });
   }
 
   update(deltaSeconds: number): void {

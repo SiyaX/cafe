@@ -41,9 +41,10 @@ export class AchievementService {
       return this.state;
     }
     if (this.state.unlocked[id]) {
+      console.log("achievement service unlock already unlocked", id, ACHIEVEMENT_DEFS[id]);
       return this.state;
     }
-
+    
     this.state = {
       ...this.state,
       unlocked: {
@@ -53,6 +54,7 @@ export class AchievementService {
     };
     this.persist();
     this.emit();
+    console.log("achievement service unlock emitted", id, ACHIEVEMENT_DEFS[id]);
     return this.state;
   }
 
@@ -75,6 +77,7 @@ export class AchievementService {
   }
 
   private emit(): void {
+    console.log("achievement service emit", this.state);
     for (const listener of this.listeners) {
       listener(this.state);
     }
@@ -86,11 +89,13 @@ export class AchievementService {
   }
 
   private readFromDisk(): AchievementState {
-    if (!existsSync(this.storagePath)) {
+    if (process.env.NODE_ENV !== "production" || !existsSync(this.storagePath)) {
+      console.log("achievement service load empty", this.storagePath);
       return EMPTY_ACHIEVEMENT_STATE;
     }
     try {
       const parsed = JSON.parse(readFileSync(this.storagePath, "utf8")) as AchievementState;
+      console.log("achievement service read from disk",this.storagePath, parsed);
       return {
         unlocked: parsed?.unlocked ?? {}
       };

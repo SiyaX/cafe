@@ -110,7 +110,8 @@ export class WindowManager {
       skipTaskbar: true,
       hasShadow: false,
       show: false,
-      webPreferences: this.webPreferences()
+      webPreferences: this.webPreferences(),
+      closable: false
     });
 
     this.toolbarWindow.setAlwaysOnTop(true, "floating");
@@ -178,6 +179,7 @@ export class WindowManager {
   }
 
   broadcastAchievements(state: AchievementState): void {
+    console.log("window manager broadcast achievements", state);
     for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow]) {
       if (win && !win.isDestroyed()) {
         win.webContents.send(IPC_CHANNELS.achievementsChanged, state);

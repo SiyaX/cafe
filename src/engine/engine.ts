@@ -25,6 +25,8 @@ export class Engine {
   private animationFrameId: number | null = null;
   private lastTimestamp = 0;
   private running = false;
+  /** Bumped on stop() so an in-flight start() does not begin the rAF loop. */
+  private startGeneration = 0;
 
   registerSystem(system: System): void {
     this.systems.push(system);
@@ -35,8 +37,13 @@ export class Engine {
       return;
     }
 
+    const generation = ++this.startGeneration;
+
     for (const system of this.systems) {
       await system.start?.();
+      if (generation !== this.startGeneration) {
+        return;
+      }
     }
 
     this.running = true;
@@ -45,6 +52,8 @@ export class Engine {
   }
 
   stop(): void {
+    this.startGeneration += 1;
+
     if (this.animationFrameId !== null) {
       cancelAnimationFrame(this.animationFrameId);
     }

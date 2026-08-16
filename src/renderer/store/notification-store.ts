@@ -26,8 +26,12 @@ export const useNotificationsStore = create<NotificationsStore>((set) => ({
     const state = await window.mazzo.getAchievements();
     set({ achievements: state });
   },
-  setAchievements: (state) => set({ achievements: state }),
+  setAchievements: (state) => {
+    set({ achievements: state });
+    console.log("setAchievements", state);
+  },
   unlock: async (id) => {
+    console.log("notification store unlock", id);
     const state = await window.mazzo.unlockAchievement(id);
     set({ achievements: state });
   },

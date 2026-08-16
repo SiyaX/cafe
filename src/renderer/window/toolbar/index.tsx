@@ -3,11 +3,9 @@ import mainIcon from "@assets/images/main.png";
 import settingIcon from "@assets/images/setting.png";
 import albumIcon from "@assets/images/album.png";
 import { NotificationBadge } from "@/renderer/components/NotificationBadge";
-import { useNotificationsStore } from "@/renderer/store/notification-store";
 import styles from "./toolbar.module.less";
 
 export function Toolbar(): React.JSX.Element {
-  const unlock = useNotificationsStore((s) => s.unlock);
 
   const enableInteraction = (): void => {
     void window.mazzo.setMousePassthrough("toolbar", false);
@@ -32,9 +30,6 @@ export function Toolbar(): React.JSX.Element {
           alt=""
           draggable={false}
           aria-hidden="true"
-          // Temporary trigger for manual testing: clicking the board image
-          // unlocks the sample achievement so we can watch the badge appear.
-          onClick={() => void unlock("first-album-photo")}
         />
         <img
           className="art-layer"

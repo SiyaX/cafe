@@ -22,6 +22,7 @@ export interface AchievementDef {
   displayName: string;
   description: string;
   anchor: NotificationAnchor;
+  triggers: string[];   // just for memorizing
 }
 
 /**
@@ -48,15 +49,14 @@ export const EMPTY_ACHIEVEMENT_STATE: AchievementState = {
 export const ACHIEVEMENT_DEFS: Record<string, AchievementDef> = {
   "first-album-photo": {
     id: "first-album-photo",
-    displayName: "First Memory",
-    description: "You saved your first photo to the album.",
-    anchor: "toolbar.album"
+    displayName: "第一份回忆",
+    description: "你将第一份回忆保存到了相册中。",
+    anchor: "toolbar.album",
+    triggers: [
+      "click on boss",
+    ]
   }
 };
-
-export function getAchievementDef(id: string): AchievementDef | undefined {
-  return ACHIEVEMENT_DEFS[id];
-}
 
 /** Achievements whose anchor matches and which are not yet seen. */
 export function pendingAchievementsForAnchor(

@@ -29,7 +29,7 @@ export async function createPetEngine(
     ) ] ;
 
   const engine = new Engine();
-  const renderSystem = new RenderSystem(host, pets, settings, assetManager);
+  const renderSystem = new RenderSystem(host, pets, settings, assetManager, eventBus);
 
   // register the systems, order matters
   engine.registerSystem(new MovementSystem(pets, () => ({

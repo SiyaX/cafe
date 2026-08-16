@@ -55,8 +55,10 @@ function registerIpcHandlers(): void {
   );
 
   ipcMain.handle(IPC_CHANNELS.achievementsGet, () => achievementService.getState());
-  ipcMain.handle(IPC_CHANNELS.achievementUnlock, (_event, id: string) =>
-    achievementService.unlock(id)
+  ipcMain.handle(IPC_CHANNELS.achievementUnlock, (_event, id: string) => {
+    console.log("main achievement unlock", id);
+    return achievementService.unlock(id)
+  }
   );
   ipcMain.handle(IPC_CHANNELS.achievementMarkSeen, (_event, id: string) =>
     achievementService.markSeen(id)
