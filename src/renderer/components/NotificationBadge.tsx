@@ -1,11 +1,14 @@
 import { useShallow } from "zustand/react/shallow";
-import { firstRewardImage } from "../rewards";
 import {
   selectPendingForAnchor,
   useNotificationsStore
 } from "../store/notification-store";
-import type { NotificationAnchor } from "../../shared/achievements";
 import styles from "./notification-badge.module.less";
+import {
+  RewardType,
+  type NotificationAnchor
+} from "@/shared";
+import { getPhotoDefByTag } from "@/shared/album";
 
 interface NotificationBadgeProps {
   anchor: NotificationAnchor;
@@ -29,9 +32,16 @@ export function NotificationBadge({ anchor, children }: NotificationBadgeProps):
   const handleAck = (event: React.MouseEvent): void => {
     console.log("notification badge handle ack", pending);
     event.stopPropagation();
-    const reward = firstRewardImage(pending[0]);
-    if (reward) {
-      void window.mazzo.revealReward(reward);
+    const photoAchievements = pending.filter(p => p.rewardType === RewardType.Photo);
+    if (!photoAchievements.length) {
+      return;
+    }
+    const photos = photoAchievements.map(p => getPhotoDefByTag(...p.rewards)).filter(p => p !== undefined);
+    if (photos.length) {
+      void window.mazzo.revealReward(photos.map(p => ({
+        src: p.src,
+        displayName: p.title,
+      })));
     }
     for (const item of pending) {
       void markSeen(item.id);

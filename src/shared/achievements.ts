@@ -10,6 +10,8 @@
  *   pinned to a single anchor; a single anchor may host multiple achievements.
  */
 
+import { PhotoTag } from "./album";
+
 export type NotificationAnchor =
   | "toolbar.album"
   | "toolbar.board"
@@ -17,14 +19,20 @@ export type NotificationAnchor =
   | "toolbar.settings"
   | "pet";
 
-export interface AchievementDef {
+export enum RewardType {
+  Photo = 'photo',
+}
+export type AchievementDef = PhotoAchievementDef;
+
+export type PhotoAchievementDef = {
   id: string;
   displayName: string;
   description: string;
   anchor: NotificationAnchor;
-  rewards: string[];
+  rewardType: RewardType;
+  rewards: PhotoTag[];
   triggers: string[];   // just for memorizing
-}
+};
 
 /**
  * Runtime state stored (and persisted) by the main process.
@@ -53,25 +61,14 @@ export const ACHIEVEMENT_DEFS: Record<string, AchievementDef> = {
     displayName: "第一份回忆",
     description: "你将第一份回忆保存到了相册中。",
     anchor: "toolbar.album",
-    rewards: ["boss_1"],
+    rewardType: RewardType.Photo,
+    rewards: ["boss"],
     triggers: [
       "click on boss",
     ]
   }
 };
 
-/** Achievements whose anchor matches and which are not yet seen. */
-export function pendingAchievementsForAnchor(
-  state: AchievementState,
-  anchor: NotificationAnchor
-): AchievementDef[] {
-  const result: AchievementDef[] = [];
-  for (const [id, record] of Object.entries(state.unlocked)) {
-    if (record.seen) continue;
-    const def = ACHIEVEMENT_DEFS[id];
-    if (def && def.anchor === anchor) {
-      result.push(def);
-    }
-  }
-  return result;
+export function getAchievementDef(id: string): AchievementDef | undefined {
+  return ACHIEVEMENT_DEFS[id];
 }

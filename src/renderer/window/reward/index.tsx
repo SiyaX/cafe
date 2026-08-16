@@ -3,12 +3,12 @@ import type { RevealedReward } from "@/shared/types";
 import styles from "./index.module.less";
 
 export function RewardOverlayHost(): React.JSX.Element {
-  const [reward, setReward] = useState<RevealedReward | null>(null);
+  const [rewards, setRewards] = useState<RevealedReward[] | null>([]);
   const onDismiss = window.mazzo.dismissReward;
 
   useEffect(() => {
-    const unsubscribe = window.mazzo.onRewardChanged(setReward);
-    void window.mazzo.getRevealedReward().then(setReward);
+    const unsubscribe = window.mazzo.onRewardChanged(setRewards);
+    void window.mazzo.getRevealedReward().then(setRewards);
     return unsubscribe;
   }, []);
 
@@ -23,21 +23,23 @@ export function RewardOverlayHost(): React.JSX.Element {
   }, [onDismiss]);
 
 
-  if (!reward) {
+  if (!rewards?.length) {
     return <div />;
   }
 
-  return (
+  return <>
+  {rewards.map(reward => (
     <div
       className={styles.overlay}
       role="dialog"
       aria-label={reward.displayName}
       onClick={onDismiss}
-    >
+      >
       <figure className={styles.polaroid}>
         <img src={reward.src} alt="" draggable={false} />
         <figcaption>{reward.displayName}</figcaption>
       </figure>
     </div>
-  );
+  ))}
+  </>
 }

@@ -68,8 +68,8 @@ function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.achievementMarkSeen, (_event, id: string) =>
     achievementService.markSeen(id)
   );
-  ipcMain.handle(IPC_CHANNELS.rewardReveal, (_event, reward: RevealedReward) => {
-    windowManager.openRewardReveal(reward);
+  ipcMain.handle(IPC_CHANNELS.rewardReveal, (_event, rewards: RevealedReward[]) => {
+    windowManager.openRewardReveal(rewards);
   });
   ipcMain.handle(IPC_CHANNELS.rewardDismiss, () => {
     windowManager.dismissRewardReveal();

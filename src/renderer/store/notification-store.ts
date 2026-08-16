@@ -1,11 +1,11 @@
 import { create } from "zustand";
 import {
+  ACHIEVEMENT_DEFS,
   EMPTY_ACHIEVEMENT_STATE,
-  pendingAchievementsForAnchor,
   type AchievementDef,
   type AchievementState,
   type NotificationAnchor
-} from "../../shared/achievements";
+} from "@/shared/achievements";
 
 interface NotificationsStore {
   achievements: AchievementState;
@@ -45,5 +45,21 @@ export const useNotificationsStore = create<NotificationsStore>((set) => ({
 export function selectPendingForAnchor(
   anchor: NotificationAnchor
 ): (store: NotificationsStore) => AchievementDef[] {
+  /** Achievements whose anchor matches and which are not yet seen. */
+  const pendingAchievementsForAnchor = (
+    state: AchievementState,
+    anchor: NotificationAnchor
+  ): AchievementDef[] => {
+    const result: AchievementDef[] = [];
+    for (const [id, record] of Object.entries(state.unlocked)) {
+      if (record.seen) continue;
+      const def = ACHIEVEMENT_DEFS[id];
+      if (def && def.anchor === anchor) {
+        result.push(def);
+      }
+    }
+    return result;
+  }
+
   return (store) => pendingAchievementsForAnchor(store.achievements, anchor);
 }

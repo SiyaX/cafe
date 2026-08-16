@@ -27,11 +27,11 @@ const api: MazzoApi = {
   },
   unlockAchievement: (id) => ipcRenderer.invoke(IPC_CHANNELS.achievementUnlock, id),
   markAchievementSeen: (id) => ipcRenderer.invoke(IPC_CHANNELS.achievementMarkSeen, id),
-  revealReward: (reward) => ipcRenderer.invoke(IPC_CHANNELS.rewardReveal, reward),
+  revealReward: (rewards) => ipcRenderer.invoke(IPC_CHANNELS.rewardReveal, rewards),
   dismissReward: () => ipcRenderer.invoke(IPC_CHANNELS.rewardDismiss),
   getRevealedReward: () => ipcRenderer.invoke(IPC_CHANNELS.rewardGet),
   onRewardChanged: (listener) => {
-    const handler = (_event: Electron.IpcRendererEvent, reward: RevealedReward | null) =>
+    const handler = (_event: Electron.IpcRendererEvent, reward: RevealedReward[] | null) =>
       listener(reward);
     ipcRenderer.on(IPC_CHANNELS.rewardChanged, handler);
     return () => ipcRenderer.removeListener(IPC_CHANNELS.rewardChanged, handler);

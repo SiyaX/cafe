@@ -19,7 +19,7 @@ export class WindowManager {
   private toolbarWindow: BrowserWindow | null = null;
   private settingsWindow: BrowserWindow | null = null;
   private rewardWindow: BrowserWindow | null = null;
-  private revealedReward: RevealedReward | null = null;
+  private revealedRewards: RevealedReward[] = [];
 
   constructor(private readonly getSettings: () => AppSettings) {}
 
@@ -70,12 +70,12 @@ export class WindowManager {
     target.setIgnoreMouseEvents(ignore, { forward: true });
   }
 
-  getRevealedReward(): RevealedReward | null {
-    return this.revealedReward;
+  getRevealedReward(): RevealedReward[] | null {
+    return this.revealedRewards;
   }
 
-  openRewardReveal(reward: RevealedReward): void {
-    this.revealedReward = reward;
+  openRewardReveal(rewards: RevealedReward[]): void {
+    this.revealedRewards = rewards;
     if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
       this.applyRewardBounds();
       this.sendReward();
@@ -87,7 +87,7 @@ export class WindowManager {
   }
 
   dismissRewardReveal(): void {
-    this.revealedReward = null;
+    this.revealedRewards = [];
     this.sendReward();
     if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
       this.rewardWindow.hide();
@@ -182,7 +182,7 @@ export class WindowManager {
     });
     this.rewardWindow.on("closed", () => {
       this.rewardWindow = null;
-      this.revealedReward = null;
+      this.revealedRewards = [];
     });
     this.loadRenderer(this.rewardWindow, "reward");
   }
@@ -205,7 +205,7 @@ export class WindowManager {
     if (!this.rewardWindow || this.rewardWindow.isDestroyed()) {
       return;
     }
-    this.rewardWindow.webContents.send(IPC_CHANNELS.rewardChanged, this.revealedReward);
+    this.rewardWindow.webContents.send(IPC_CHANNELS.rewardChanged, this.revealedRewards);
   }
 
   private applyPetBounds(settings: AppSettings): void {
