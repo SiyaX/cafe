@@ -6,6 +6,9 @@ import { defineConfig } from "vite";
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
+  // Electron loads the renderer via file:// in production. Absolute `/assets/...`
+  // URLs resolve to the filesystem root and the windows stay empty.
+  base: "./",
   plugins: [react()],
   resolve: {
     alias: {
@@ -15,8 +18,6 @@ export default defineConfig({
   },
   css: {
     modules: {
-      // Expose class names to JS in camelCase (e.g. styles.segmentedControl)
-      // and drop the original dashed keys.
       localsConvention: "camelCaseOnly"
     }
   },

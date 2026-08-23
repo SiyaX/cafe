@@ -10,7 +10,7 @@
  *   pinned to a single anchor; a single anchor may host multiple achievements.
  */
 
-import { PhotoTag } from "./album";
+import { getPhotoDefByTag, type PhotoTag } from "./album";
 
 export type NotificationAnchor =
   | "toolbar.album"
@@ -71,4 +71,22 @@ export const ACHIEVEMENT_DEFS: Record<string, AchievementDef> = {
 
 export function getAchievementDef(id: string): AchievementDef | undefined {
   return ACHIEVEMENT_DEFS[id];
+}
+
+/** True when an unlocked photo achievement's reward tags match this photo. */
+export function isPhotoUnlocked(
+  photoId: string,
+  state: AchievementState
+): boolean {
+  for (const id of Object.keys(state.unlocked)) {
+    const def = ACHIEVEMENT_DEFS[id];
+    if (def?.rewardType !== RewardType.Photo) {
+      continue;
+    }
+    const photo = getPhotoDefByTag(...def.rewards);
+    if (photo?.id === photoId) {
+      return true;
+    }
+  }
+  return false;
 }

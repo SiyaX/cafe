@@ -1,24 +1,17 @@
-import type { Pet } from "@/engine/pet/pet";
-import type { Sprite, Texture } from "pixi.js";
 import type { Bounds } from "./types";
-import { PetStateType } from "./pet";
+import type { PetStateType } from "./pet";
 
-export interface SpriteAnimationState {
-    sprite: Sprite;
-    idleTextures: Texture[];
-    walkTextures: Texture[];
-    frameDurationSeconds: number;
-    frameIndex: number;
-    elapsedSeconds: number;
-    targetHeight: number;
+/**
+ * Runtime sprite animation state lives in the engine (Pixi types).
+ * Shared only describes behavior contracts so the Electron main process
+ * can compile this module without Vite/Pixi imports.
+ */
+export interface PetBehavior {
+  readonly name: PetStateType;
+  enter(pet: unknown): void;
+  update(pet: unknown, deltaSeconds: number, bounds: Bounds): void;
+  exit?(pet: unknown): void;
 }
-  
+
 export type Behavior = PetBehavior;
 export type StateType = PetStateType;
-  
-export interface PetBehavior {
-    readonly name: PetStateType;
-    enter: (pet: Pet) => void;
-    update: (pet: Pet, deltaSeconds: number, bounds: Bounds) => void;
-    exit?: (pet: Pet) => void;
-}

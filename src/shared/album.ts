@@ -1,34 +1,37 @@
-import boss1 from "@assets/album/boss_1.jpg";
+export type PhotoTag = "boss";
 
+/**
+ * Catalog entry for an album photo. Image URLs live in the renderer
+ * (`album-assets.ts`) because Vite asset imports cannot be required by
+ * the Electron main process.
+ */
 export type PhotoDef = {
-    id: string;
-    title: string;
-    src: string;
-    description: string;
-    unlocked: boolean;
-    unlockedAt?: Date;
-    seen: boolean;
-    group: string;
-    tags: PhotoTag[];
-}
-
-export type PhotoTag = 'boss';
+  id: string;
+  title: string;
+  description: string;
+  group: string;
+  tags: PhotoTag[];
+};
 
 export const PHOTO_DEFS: PhotoDef[] = [
-    {
-        id: 'boss_1',
-        title: 'Boss',
-        src: boss1,
-        description: 'Boss',
-        unlocked: false,
-        seen: false,
-        group: 'chapter_1',
-        tags: ['boss'],
-    },
+  {
+    id: "boss_1",
+    title: "Boss",
+    description: "Boss",
+    group: "chapter_1",
+    tags: ["boss"]
+  }
 ];
 
+export const LOCKED_PHOTO_DEF: PhotoDef = {
+  id: "locked",
+  title: "Locked",
+  description: "Locked",
+  group: "locked",
+  tags: []
+};
+
 export function getPhotoDefByTag(...tags: PhotoTag[]): PhotoDef | undefined {
-    tags = tags.sort();
-    const key = tags.join("_");
-    return PHOTO_DEFS.find(photo => photo.tags.sort().join("_") === key);
+  const key = [...tags].sort().join("_");
+  return PHOTO_DEFS.find((photo) => [...photo.tags].sort().join("_") === key);
 }

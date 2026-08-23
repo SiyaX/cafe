@@ -9,6 +9,7 @@ import {
   type NotificationAnchor
 } from "@/shared";
 import { getPhotoDefByTag } from "@/shared/album";
+import { albumAsset } from "@/renderer/album-assets";
 
 interface NotificationBadgeProps {
   anchor: NotificationAnchor;
@@ -39,7 +40,7 @@ export function NotificationBadge({ anchor, children }: NotificationBadgeProps):
     const photos = photoAchievements.map(p => getPhotoDefByTag(...p.rewards)).filter(p => p !== undefined);
     if (photos.length) {
       void window.mazzo.revealReward(photos.map(p => ({
-        src: p.src,
+        src: albumAsset(p.id).src,
         displayName: p.title,
       })));
     }

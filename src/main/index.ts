@@ -1,4 +1,5 @@
 import { app, ipcMain } from "electron";
+import { join } from "node:path";
 import { AchievementService } from "./achievement-service";
 import { ConfigService } from "./config-service";
 import { WindowManager } from "./window-manager";
@@ -20,6 +21,7 @@ if (!acquireSingleInstanceLock) {
 }
 
 app.whenReady().then(() => {
+  applyDockIcon();
   configService = new ConfigService();
   achievementService = new AchievementService();
   windowManager = new WindowManager(() => configService.loadSettings());
@@ -40,6 +42,14 @@ app.on("window-all-closed", () => {
     app.quit();
   }
 });
+
+function applyDockIcon(): void {
+  if (app.isPackaged || process.platform !== "darwin" || !app.dock) {
+    return;
+  }
+
+  app.dock.setIcon(join(process.cwd(), "assets", "images", "mazzo_icon.png"));
+}
 
 function registerIpcHandlers(): void {
   ipcMain.handle(IPC_CHANNELS.settingsGet, () => configService.loadSettings());

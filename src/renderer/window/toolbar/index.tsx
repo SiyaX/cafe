@@ -32,7 +32,13 @@ export function Toolbar(): React.JSX.Element {
         <div className="art-layer art-layer--base" data-layer="main">
           <img src={mainIcon} alt="" draggable={false} aria-hidden="true" />
         </div>
-        <div className="art-layer" data-layer="album">
+        <div
+        className="art-layer"
+        data-layer="album"
+        role="button"
+        tabIndex={0}
+        onClick={() => window.mazzo.revealReward([])}
+        >
           <NotificationBadge anchor="toolbar.album">
             <img src={albumIcon} alt="" draggable={false} aria-hidden="true" />
           </NotificationBadge>

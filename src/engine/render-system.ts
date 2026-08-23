@@ -5,12 +5,21 @@ import {
   AnimationType,
   PetStateType,
   type AppSettings,
-  type SpriteAnimatedPetConfig,
-  type SpriteAnimationState
+  type SpriteAnimatedPetConfig
 } from "@/shared";
 import type { AssetManager } from "./asset-manager";
 import type { EventBus } from "./event-bus";
 import type { System } from "../shared/system";
+
+interface SpriteAnimationState {
+  sprite: Sprite;
+  idleTextures: Texture[];
+  walkTextures: Texture[];
+  frameDurationSeconds: number;
+  frameIndex: number;
+  elapsedSeconds: number;
+  targetHeight: number;
+}
 
 export class RenderSystem implements System {
   readonly name = "RenderSystem";

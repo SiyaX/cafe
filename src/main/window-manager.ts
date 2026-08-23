@@ -1,4 +1,4 @@
-import { BrowserWindow, screen } from "electron";
+import { app, BrowserWindow, screen } from "electron";
 import { join } from "node:path";
 import {
   PET_WINDOW_HEIGHT,
@@ -14,11 +14,17 @@ import {
   type RevealedReward
 } from "../shared";
 
+function appIconPath(): string {
+  return app.isPackaged
+    ? join(process.resourcesPath, "assets", "images", "mazzo_icon.png")
+    : join(process.cwd(), "assets", "images", "mazzo_icon.png");
+}
+
 export class WindowManager {
   private petWindow: BrowserWindow | null = null;
   private toolbarWindow: BrowserWindow | null = null;
   private settingsWindow: BrowserWindow | null = null;
-  private rewardWindow: BrowserWindow | null = null;
+  private albumWindow: BrowserWindow | null = null;
   private revealedRewards: RevealedReward[] = [];
 
   constructor(private readonly getSettings: () => AppSettings) {}
@@ -43,6 +49,7 @@ export class WindowManager {
       maximizable: false,
       fullscreenable: false,
       show: false,
+      icon: appIconPath(),
       webPreferences: this.webPreferences()
     });
 
@@ -76,21 +83,21 @@ export class WindowManager {
 
   openRewardReveal(rewards: RevealedReward[]): void {
     this.revealedRewards = rewards;
-    if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
+    if (this.albumWindow && !this.albumWindow.isDestroyed()) {
       this.applyRewardBounds();
       this.sendReward();
-      this.rewardWindow.show();
-      this.rewardWindow.focus();
+      this.albumWindow.show();
+      this.albumWindow.focus();
       return;
     }
-    this.createRewardWindow();
+    this.createAlbumWindow();
   }
 
   dismissRewardReveal(): void {
     this.revealedRewards = [];
     this.sendReward();
-    if (this.rewardWindow && !this.rewardWindow.isDestroyed()) {
-      this.rewardWindow.hide();
+    if (this.albumWindow && !this.albumWindow.isDestroyed()) {
+      this.albumWindow.hide();
     }
   }
 
@@ -111,7 +118,9 @@ export class WindowManager {
       hasShadow: false,
       skipTaskbar: true,
       focusable: false,
+      closable: false,
       show: false,
+      icon: appIconPath(),
       webPreferences: this.webPreferences()
     });
 
@@ -138,6 +147,7 @@ export class WindowManager {
       skipTaskbar: true,
       hasShadow: false,
       show: false,
+      icon: appIconPath(),
       webPreferences: this.webPreferences(),
       closable: false
     });
@@ -152,10 +162,10 @@ export class WindowManager {
     this.loadRenderer(this.toolbarWindow, "toolbar");
   }
 
-  private createRewardWindow(): void {
+  private createAlbumWindow(): void {
     const workArea = screen.getPrimaryDisplay().workArea;
 
-    this.rewardWindow = new BrowserWindow({
+    this.albumWindow = new BrowserWindow({
       x: workArea.x,
       y: workArea.y,
       width: workArea.width,
@@ -170,30 +180,31 @@ export class WindowManager {
       skipTaskbar: true,
       focusable: true,
       show: false,
+      icon: appIconPath(),
       webPreferences: this.webPreferences()
     });
 
     // Above pet (`pop-up-menu`) and toolbar (`floating`) so the polaroid is visible.
-    this.rewardWindow.setAlwaysOnTop(true, "screen-saver");
-    this.rewardWindow.once("ready-to-show", () => {
+    this.albumWindow.setAlwaysOnTop(true, "screen-saver");
+    this.albumWindow.once("ready-to-show", () => {
       this.sendReward();
-      this.rewardWindow?.show();
-      this.rewardWindow?.focus();
+      this.albumWindow?.show();
+      this.albumWindow?.focus();
     });
-    this.rewardWindow.on("closed", () => {
-      this.rewardWindow = null;
+    this.albumWindow.on("closed", () => {
+      this.albumWindow = null;
       this.revealedRewards = [];
     });
-    this.loadRenderer(this.rewardWindow, "reward");
+    this.loadRenderer(this.albumWindow, "album");
   }
 
   private applyRewardBounds(): void {
-    if (!this.rewardWindow || this.rewardWindow.isDestroyed()) {
+    if (!this.albumWindow || this.albumWindow.isDestroyed()) {
       return;
     }
 
     const workArea = screen.getPrimaryDisplay().workArea;
-    this.rewardWindow.setBounds({
+    this.albumWindow.setBounds({
       x: workArea.x,
       y: workArea.y,
       width: workArea.width,
@@ -202,10 +213,10 @@ export class WindowManager {
   }
 
   private sendReward(): void {
-    if (!this.rewardWindow || this.rewardWindow.isDestroyed()) {
+    if (!this.albumWindow || this.albumWindow.isDestroyed()) {
       return;
     }
-    this.rewardWindow.webContents.send(IPC_CHANNELS.rewardChanged, this.revealedRewards);
+    this.albumWindow.webContents.send(IPC_CHANNELS.rewardChanged, this.revealedRewards);
   }
 
   private applyPetBounds(settings: AppSettings): void {
@@ -264,7 +275,7 @@ export class WindowManager {
 
   broadcastAchievements(state: AchievementState): void {
     console.log("window manager broadcast achievements", state);
-    for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow]) {
+    for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow, this.albumWindow]) {
       if (win && !win.isDestroyed()) {
         win.webContents.send(IPC_CHANNELS.achievementsChanged, state);
       }
@@ -299,8 +310,8 @@ export class WindowManager {
     if (windowKind === "toolbar") {
       return this.toolbarWindow;
     }
-    if (windowKind === "reward") {
-      return this.rewardWindow;
+    if (windowKind === "album") {
+      return this.albumWindow;
     }
     return this.settingsWindow;
   }
