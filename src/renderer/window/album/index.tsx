@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import type { RevealedReward } from "@/shared/types";
-import { PHOTO_DEFS, LOCKED_PHOTO_DEF } from "@/shared/album";
+import type { RevealedReward } from "@/shared/setting";
+import { PHOTO_DEFS, LOCKED_PHOTO_DEF, PhotoDef } from "@/shared/album";
 import { isPhotoUnlocked } from "@/shared/achievements";
-import { albumAsset } from "@/renderer/album-assets";
 import { useNotificationsStore } from "@/renderer/store/notification-store";
+import { albumPhotoUrl, albumThumbUrl } from "@/utils";
 import styles from "./index.module.less";
 
 type AlbumView = "idle" | "rewards" | "gallery";
@@ -74,7 +74,7 @@ export function AlbumHost(): React.JSX.Element {
           onClick={() => dismissRewardAt(index)}
         >
           <figure className={styles.polaroid}>
-            <img src={reward.src} alt="" draggable={false} />
+            <img src={albumPhotoUrl(reward.src)} alt="" draggable={false} />
             <figcaption>{reward.displayName}</figcaption>
           </figure>
         </div>
@@ -106,11 +106,11 @@ function PhotoGallery({ onClose }: { onClose: () => void }): React.JSX.Element {
         <ul className={styles.thumbs}>
           {PHOTO_DEFS.map((photo) => {
             const unlocked = isPhotoUnlocked(photo.id, achievements);
-            const visual = albumAsset(unlocked ? photo.id : LOCKED_PHOTO_DEF.id);
+            const visual: PhotoDef = unlocked ? photo : LOCKED_PHOTO_DEF;
             return (
               <li key={photo.id} className={styles.thumb} data-locked={!unlocked || undefined}>
                 <img
-                  src={visual.thumb}
+                  src={albumThumbUrl(visual.id)}
                   alt={unlocked ? photo.title : LOCKED_PHOTO_DEF.title}
                   draggable={false}
                 />

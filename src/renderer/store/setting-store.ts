@@ -1,5 +1,5 @@
 import { create } from "zustand";
-import type { AppSettings, SettingsPatch } from "../../shared/types";
+import type { AppSettings, SettingsPatch } from "../../shared/setting";
 
 interface SettingsStore {
   settings: AppSettings | null;

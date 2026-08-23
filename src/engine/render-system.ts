@@ -69,6 +69,7 @@ export class RenderSystem implements System {
     }
 
     this.pets.push(pet);
+    console.log("addPet", pet.config);
 
     if (this.ready) {
       await this.mountPet(pet);

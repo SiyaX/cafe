@@ -33,7 +33,12 @@ app.whenReady().then(() => {
   // Bridge: the changed achievement → broadcast to every window.
   achievementService.onChange((change) => windowManager.broadcastAchievementChanged(change));
   cafeService.onChange((state) => windowManager.broadcastCafe(state));
-  cafeService.onStaffAppeared((staff) => windowManager.notifyStaffAppeared(staff));
+  cafeService.onStaffAppeared((staff, achievements) => {
+    windowManager.notifyStaffAppeared(staff);
+    for (const achievement of achievements) {
+      achievementService.unlock(achievement.id);
+    }
+  });
   cafeService.onStaffDisappeared((staff) => windowManager.notifyStaffDisappeared(staff));
 
   registerIpcHandlers();

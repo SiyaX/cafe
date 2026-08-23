@@ -62,21 +62,67 @@ export const EMPTY_ACHIEVEMENT_STATE: AchievementState = {
  * Add new achievements here — no other code changes required to render badges.
  */
 export const ACHIEVEMENT_DEFS: Record<string, AchievementDef> = {
-  "first-album-photo": {
-    id: "first-album-photo",
+  "boss": {
+    id: "boss",
     displayName: "第一份回忆",
     description: "你将第一份回忆保存到了相册中。",
     anchor: "toolbar.album",
     rewardType: RewardType.Photo,
     rewards: ["boss"],
     triggers: [
-      "click on boss",
+      "initial",
     ]
-  }
+  },
+  "pupu":{
+    id: "pupu",
+    displayName: "方噗噗",
+    description: "方噗噗成为了Mazzo的一员",
+    anchor: "toolbar.album",
+    rewardType: RewardType.Photo,
+    rewards: ["pupu"],
+    triggers: [
+      "pupu appears",
+    ]
+  },
+  "qiqi":{
+    id: "qiqi",
+    displayName: "奇奇",
+    description: "奇奇成为了Mazzo的一员",
+    anchor: "toolbar.album",
+    rewardType: RewardType.Photo,
+    rewards: ["qiqi"],
+    triggers: [
+      "qiqi appears",
+    ]
+  },
+  "pupu_qiqi":{
+    id: "pupu_qiqi",
+    displayName: "噗噗与奇奇",
+    description: "噗噗与奇奇成为了好朋狗",
+    anchor: "toolbar.album",
+    rewardType: RewardType.Photo,
+    rewards: ["pupu", "qiqi"],
+    triggers: [
+      "pupu and qiqi cowork",
+    ]
+  },
 };
 
-export function getAchievementDef(id: string): AchievementDef | undefined {
-  return ACHIEVEMENT_DEFS[id];
+/**
+ * Achievements completed by `staffId` clocking in, given who is now on duty.
+ * Includes the staff's own photo and any coexistence photos whose other
+ * required staff are already present (e.g. qiqi + pupu → qiqi and pupu_qiqi).
+ */
+export function getAchievementsForCoworkers(
+  staffId: string,
+  onDutyIds: Iterable<string>
+): AchievementDef[] {
+  const present = new Set(onDutyIds);
+  return Object.values(ACHIEVEMENT_DEFS).filter(
+    (def) =>
+      def.rewards.some((tag) => tag === staffId) &&
+      def.rewards.every((tag) => present.has(tag))
+  );
 }
 
 /** True when an unlocked photo achievement's reward tags match this photo. */

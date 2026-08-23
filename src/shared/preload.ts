@@ -5,7 +5,7 @@ import type {
   RendererWindowKind,
   RevealedReward,
   SettingsPatch
-} from "./types";
+} from "./setting";
 import type { PetConfig } from "./pet";
 
 export interface MazzoApi {

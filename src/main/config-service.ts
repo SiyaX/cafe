@@ -1,7 +1,13 @@
 import { app } from "electron";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { DEFAULT_PET_CONFIG, DEFAULT_SETTINGS, type AppSettings, type PetConfig, type SettingsPatch } from "../shared";
+import {
+  DEFAULT_SETTINGS,
+  PETS_CONFIG,
+  type AppSettings,
+  type PetConfig,
+  type SettingsPatch
+} from "../shared";
 
 export class ConfigService {
   private readonly userSettingsPath = join(app.getPath("userData"), "settings.json");
@@ -30,12 +36,7 @@ export class ConfigService {
   }
 
   loadPetConfig(id = "boss"): PetConfig {
-    const fileName = `default-${id}.json`;
-    const bundledPath = app.isPackaged
-      ? join(process.resourcesPath, "config", "pets", fileName)
-      : join(process.cwd(), "config", "pets", fileName);
-
-    return this.readJsonFile<PetConfig>(bundledPath, DEFAULT_PET_CONFIG);
+    return PETS_CONFIG.find((pet) => pet.id === id) || PETS_CONFIG[0];
   }
 
   private readJsonFile<T>(path: string, fallback: T): T {

@@ -33,23 +33,23 @@ export function PetCanvasHost(): React.JSX.Element {
     };
 
     const offs = [
-      runtime.eventBus.on("pet:clicked", () => {
-        // Temporary trigger for manual testing — same achievement as toolbar board.
-        console.log("pet:clicked");
-        void unlock("first-album-photo");
-      }),
-      runtime.eventBus.on("pet:pointer-enter", () => {
-        console.log("pet:pointer-enter");
-        void window.mazzo.setMousePassthrough("pet", false);
-      }),
-      runtime.eventBus.on("pet:pointer-leave", () => {
-        // In dev, keep the window interactive so DevTools can receive clicks.
-        // leaving mouse pass through blocked affect the toolbar window, disable for default
-        // if (import.meta.env.DEV) {
-        //   return;
-        // }
-        void window.mazzo.setMousePassthrough("pet", true);
-      }),
+      // runtime.eventBus.on("pet:clicked", () => {
+      //   // Temporary trigger for manual testing — same achievement as toolbar board.
+      //   console.log("pet:clicked");
+      //   void unlock("first-album-photo");
+      // }),
+      // runtime.eventBus.on("pet:pointer-enter", () => {
+      //   console.log("pet:pointer-enter");
+      //   void window.mazzo.setMousePassthrough("pet", false);
+      // }),
+      // runtime.eventBus.on("pet:pointer-leave", () => {
+      //   // In dev, keep the window interactive so DevTools can receive clicks.
+      //   // leaving mouse pass through blocked affect the toolbar window, disable for default
+      //   // if (import.meta.env.DEV) {
+      //   //   return;
+      //   // }
+      //   void window.mazzo.setMousePassthrough("pet", true);
+      // }),
       window.mazzo.onStaffAppeared((staff) => {
         void addStaff(staff);
       }),

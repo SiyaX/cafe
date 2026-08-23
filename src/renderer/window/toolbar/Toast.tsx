@@ -1,4 +1,4 @@
-import { ACHIEVEMENT_DEFS } from "@/shared";
+import { ACHIEVEMENT_DEFS, RevealedReward } from "@/shared";
 import { useNotificationsStore, type Toast } from "../../store/notification-store";
 import styles from "./toast.module.less";
 import { useEffect } from "react";
@@ -13,6 +13,9 @@ function toastMessage(toast: Toast): string {
   if (toast.kind === "achievement") {
     return `${toast.achievement.displayName} 达成`;
   }
+  if (toast.kind === "photo") {
+    return `新增照片 ${toast.photo.title}`;
+  }
   return "";
 }
 
@@ -21,35 +24,6 @@ function toastMessage(toast: Toast): string {
  */
 export function Toast(): React.JSX.Element | null {
   const toasts = useNotificationsStore((state) => state.toasts);
-  const pushToast = useNotificationsStore((state) => state.pushToast);
-  const applyAchievementChange = useNotificationsStore((state) => state.applyAchievementChange);
-
-  useEffect(() => {
-    const offs = [
-      window.mazzo.onAchievementsChanged((change) => {
-        applyAchievementChange(change);
-        if (change.record.seen) {
-          return;
-        }
-        const achievement = ACHIEVEMENT_DEFS[change.id];
-        if (achievement) {
-          pushToast({ kind: "achievement", achievement });
-        }
-      }),
-      window.mazzo.onStaffAppeared((staff) => {
-        pushToast({ kind: "attend", staff });
-      }),
-      window.mazzo.onStaffDisappeared((staff) => {
-        pushToast({ kind: "withdraw", staff });
-      }),
-    ];
-
-    return () => {
-      for (const off of offs) {
-        off();
-      }
-    };
-  }, [applyAchievementChange, pushToast]);
 
   return (
     <div className={styles.stack} aria-live="polite" aria-relevant="additions">

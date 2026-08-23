@@ -1,4 +1,4 @@
-import type { HorizontalAnchor, PetLayerMode } from "../../shared/types";
+import type { HorizontalAnchor, PetLayerMode } from "../../shared/setting";
 import { useSettingsStore } from "../store/setting-store";
 import styles from "./setting-window.module.less";
 

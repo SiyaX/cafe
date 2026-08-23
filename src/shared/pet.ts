@@ -60,3 +60,120 @@ export interface PetMovementConfig {
   }
   
   export type PetConfig = ProceduralCirclePetConfig | SpriteAnimatedPetConfig;
+
+  export const PETS_CONFIG: PetConfig[] = [
+    {
+      id: "boss",
+      type: AnimationType.Sprite,
+      displayName: "Boss",
+      visual: {
+        targetHeight: 140
+      },
+      states: {
+        idle: {
+          type: PetStateType.Idle,
+          sprite: {
+            textures: ["boss_sit"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 0,
+            durationMs: {
+              min: 1800,
+              max: 4200
+            }
+          }
+        },
+        walk: {
+          type: PetStateType.Walk,
+          sprite: {
+            textures: ["boss_walk1", "boss_walk2"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 90,
+            durationMs: {
+              min: 2400,
+              max: 6200
+            }
+          }
+        }
+      },
+    },
+    {
+      id: "pupu",
+      type: AnimationType.Sprite,
+      displayName: "噗噗",
+      visual: {
+        targetHeight: 100
+      },
+      states: {
+        idle: {
+          type: PetStateType.Idle,
+          sprite: {
+            textures: ["pupu_sit"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 0,
+            durationMs: {
+              min: 1800,
+              max: 4200
+            }
+          }
+        },
+        walk: {
+          type: PetStateType.Walk,
+          sprite: {
+            textures: ["pupu_walk1", "pupu_walk2"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 90,
+            durationMs: {
+              min: 2400,
+              max: 6200
+            }
+          }
+        }
+      },
+    },
+    {
+      id: "qiqi",
+      type: AnimationType.Sprite,
+      displayName: "奇奇",
+      visual: {
+        targetHeight: 140
+      },
+      states: {
+        idle: {
+          type: PetStateType.Idle,
+          sprite: {
+            textures: ["qiqi_sit"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 0,
+            durationMs: {
+              min: 1800,
+              max: 4200
+            }
+          }
+        },
+        walk: {
+          type: PetStateType.Walk,
+          sprite: {
+            textures: ["qiqi_walk1", "qiqi_walk2"],
+            frameDurationMs: 220
+          },
+          movement: {
+            speedPixelsPerSecond: 90,
+            durationMs: {
+              min: 2400,
+              max: 6200
+            }
+          }
+        }
+      },
+    },
+  ];

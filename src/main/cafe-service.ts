@@ -2,8 +2,11 @@ import { app } from "electron";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import {
-  BOSS_STAFF,
+  getAchievementsForCoworkers,
   EMPTY_CAFE_STATE,
+  getStaff,
+  PETS_CONFIG,
+  type AchievementDef,
   type CafeAssets,
   type CafeStaffMember,
   type CafeState
@@ -30,7 +33,7 @@ export class CafeService {
   private testAttendTimer: ReturnType<typeof setTimeout> | null = null;
 
   private readonly changeListeners = new Set<(state: CafeState) => void>();
-  private readonly appearListeners = new Set<(staff: CafeStaffMember) => void>();
+  private readonly appearListeners = new Set<(staff: CafeStaffMember, achievements: AchievementDef[]) => void>();
   private readonly disappearListeners = new Set<(staff: CafeStaffMember) => void>();
 
   constructor() {
@@ -52,7 +55,7 @@ export class CafeService {
     return () => this.changeListeners.delete(listener);
   }
 
-  onStaffAppeared(listener: (staff: CafeStaffMember) => void): () => void {
+  onStaffAppeared(listener: (staff: CafeStaffMember, achievements: AchievementDef[]) => void): () => void {
     this.appearListeners.add(listener);
     return () => this.appearListeners.delete(listener);
   }
@@ -71,9 +74,13 @@ export class CafeService {
       return;
     }
     this.started = true;
+    this.attend(getStaff(PETS_CONFIG[0]));
     this.testAttendTimer = setTimeout(() => {
-      this.testAttendTimer = null;
-      this.attend(BOSS_STAFF);
+      this.testAttendTimer = setTimeout(() => {
+        this.testAttendTimer = null;
+        this.attend(getStaff(PETS_CONFIG[2]));
+      }, TEST_BOSS_ATTEND_DELAY_MS);
+      this.attend(getStaff(PETS_CONFIG[1]));
     }, TEST_BOSS_ATTEND_DELAY_MS);
   }
 
@@ -180,8 +187,12 @@ export class CafeService {
   }
 
   private emitAppeared(staff: CafeStaffMember): void {
+    const achievements = getAchievementsForCoworkers(
+      staff.id,
+      this.state.onDuty.map((member) => member.id)
+    );
     for (const listener of this.appearListeners) {
-      listener(staff);
+      listener(staff, achievements);
     }
   }
 

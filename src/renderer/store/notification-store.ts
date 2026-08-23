@@ -8,10 +8,11 @@ import {
   type NotificationAnchor
 } from "@/shared/achievements";
 import type { CafeStaffMember } from "@/shared/cafe";
+import { PhotoDef } from "@/shared/album";
 
-export type ToastKind = "attend" | "withdraw" | "achievement";
+export type ToastKind = "attend" | "withdraw" | "achievement" | "photo";
 
-export type Toast = StaffToast | AchievementToast;
+export type Toast = StaffToast | AchievementToast | PhotoToast;
 type StaffToast = {
   id?: string;
   kind: "attend" | "withdraw";
@@ -21,6 +22,11 @@ type AchievementToast = {
   id?: string;
   kind: "achievement";
   achievement: AchievementDef;
+};
+type PhotoToast = {
+  id?: string;
+  kind: "photo";
+  photo: PhotoDef;
 };
 
 const TOAST_DURATION_MS = 3300;

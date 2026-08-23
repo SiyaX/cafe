@@ -5,7 +5,9 @@
  * visible in the pet window). Income and assets persist across launches.
  */
 
-export type StaffRole = "boss";
+import { PetConfig } from "./pet";
+
+export type StaffRole = "boss" | "staff";
 
 export interface CafeStaffMember {
   id: string;
@@ -32,9 +34,12 @@ export const EMPTY_CAFE_STATE: CafeState = {
   assets: { items: {} }
 };
 
-export const BOSS_STAFF: CafeStaffMember = {
-  id: "boss",
-  role: "boss",
-  displayName: "Boss",
-  petConfigId: "boss"
-};
+export const getStaff = (pet: PetConfig): CafeStaffMember => {
+  return {
+    id: pet.id,
+    role: pet.id === "boss" ? "boss" : "staff",
+    displayName: pet.displayName,
+    petConfigId: pet.id
+  }
+}
+
