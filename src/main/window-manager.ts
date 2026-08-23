@@ -8,8 +8,10 @@ import {
   TOOLBAR_HEIGHT,
   TOOLBAR_WIDTH,
   IPC_CHANNELS,
-  type AchievementState,
+  type AchievementChange,
   type AppSettings,
+  type CafeStaffMember,
+  type CafeState,
   type RendererWindowKind,
   type RevealedReward
 } from "../shared";
@@ -136,9 +138,9 @@ export class WindowManager {
 
     this.toolbarWindow = new BrowserWindow({
       x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: workArea.y + workArea.height - TOOLBAR_HEIGHT,
+      y: 0,
       width: TOOLBAR_WIDTH,
-      height: TOOLBAR_HEIGHT,
+      height: workArea.y + workArea.height ,
       frame: false,
       transparent: true,
       resizable: false,
@@ -273,11 +275,35 @@ export class WindowManager {
     }
   }
 
-  broadcastAchievements(state: AchievementState): void {
-    console.log("window manager broadcast achievements", state);
+  broadcastAchievementChanged(change: AchievementChange): void {
+    console.log("window manager broadcast achievement", change);
     for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow, this.albumWindow]) {
       if (win && !win.isDestroyed()) {
-        win.webContents.send(IPC_CHANNELS.achievementsChanged, state);
+        win.webContents.send(IPC_CHANNELS.achievementsChanged, change);
+      }
+    }
+  }
+
+  broadcastCafe(state: CafeState): void {
+    for (const win of [this.petWindow, this.toolbarWindow, this.settingsWindow, this.albumWindow]) {
+      if (win && !win.isDestroyed()) {
+        win.webContents.send(IPC_CHANNELS.cafeChanged, state);
+      }
+    }
+  }
+
+  notifyStaffAppeared(staff: CafeStaffMember): void {
+    this.sendStaffEvent(IPC_CHANNELS.staffAppeared, staff);
+  }
+
+  notifyStaffDisappeared(staff: CafeStaffMember): void {
+    this.sendStaffEvent(IPC_CHANNELS.staffDisappeared, staff);
+  }
+
+  private sendStaffEvent(channel: string, payload: unknown): void {
+    for (const win of [this.petWindow, this.toolbarWindow]) {
+      if (win && !win.isDestroyed()) {
+        win.webContents.send(channel, payload);
       }
     }
   }

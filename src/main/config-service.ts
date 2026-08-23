@@ -29,10 +29,11 @@ export class ConfigService {
     return next;
   }
 
-  loadPetConfig(): PetConfig {
+  loadPetConfig(id = "boss"): PetConfig {
+    const fileName = `default-${id}.json`;
     const bundledPath = app.isPackaged
-      ? join(process.resourcesPath, "config", "pets", "pet-boss.json")
-      : join(process.cwd(), "config", "pets", "pet-boss.json");
+      ? join(process.resourcesPath, "config", "pets", fileName)
+      : join(process.cwd(), "config", "pets", fileName);
 
     return this.readJsonFile<PetConfig>(bundledPath, DEFAULT_PET_CONFIG);
   }

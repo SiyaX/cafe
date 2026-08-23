@@ -1,8 +1,17 @@
 @import (reference) "@/renderer/styles/tokens.less";
 
-.shell {
+.root {
+  position: relative;
   width: 100%;
   height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+}
+
+.shell {
+  flex: 0 0 auto;
   display: flex;
   align-items: flex-end;
   justify-content: flex-end;

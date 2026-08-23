@@ -47,6 +47,12 @@ export interface AchievementState {
   unlocked: Record<string, AchievementRecord>;
 }
 
+/** One achievement that just changed (unlocked or marked seen). */
+export interface AchievementChange {
+  id: string;
+  record: AchievementRecord;
+}
+
 export const EMPTY_ACHIEVEMENT_STATE: AchievementState = {
   unlocked: {}
 };

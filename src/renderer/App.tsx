@@ -6,7 +6,7 @@ import { PetCanvasHost } from "./window/pet";
 import { SettingsWindow } from "./settings/SettingsWindow";
 import { Toolbar } from "./window/toolbar";
 import { AlbumHost } from "./window/album";
-import type { RendererWindowKind } from "@/shared";
+import { type RendererWindowKind } from "@/shared";
 import "./styles/global.less";
 
 function App(): React.JSX.Element {
@@ -14,7 +14,6 @@ function App(): React.JSX.Element {
   const loadSettings = useSettingsStore((state) => state.loadSettings);
   const setSettings = useSettingsStore((state) => state.setSettings);
   const hydrateNotifications = useNotificationsStore((state) => state.hydrate);
-  const setAchievements = useNotificationsStore((state) => state.setAchievements);
   const windowKind = useMemo<RendererWindowKind>(() => {
     const value = new URLSearchParams(window.location.search).get("window");
     if (value === "settings" || value === "toolbar" || value === "pet" || value === "album") {
@@ -27,9 +26,9 @@ function App(): React.JSX.Element {
     let mounted = true;
     // Register subscribers FIRST, then hydrate initial state, so no
     // broadcast fired during hydration is missed.
-    const unsubscribeSettings = window.mazzo.onSettingsChanged(setSettings);
-    const unsubscribeAchievements = window.mazzo.onAchievementsChanged(setAchievements);
-
+    const offs = [
+      window.mazzo.onSettingsChanged(setSettings),
+    ];
     Promise.all([loadSettings(), hydrateNotifications()]).finally(() => {
       if (mounted) {
         setLoaded(true);
@@ -38,10 +37,11 @@ function App(): React.JSX.Element {
 
     return () => {
       mounted = false;
-      unsubscribeSettings();
-      unsubscribeAchievements();
+      for (const off of offs) {
+        off();
+      }
     };
-  }, [loadSettings, setSettings, hydrateNotifications, setAchievements]);
+  }, [loadSettings, setSettings, hydrateNotifications]);
 
   if (!loaded) {
     return <div className="loading" />;

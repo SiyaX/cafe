@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import {
   ACHIEVEMENT_DEFS,
   EMPTY_ACHIEVEMENT_STATE,
+  type AchievementChange,
   type AchievementState
 } from "../shared";
 
@@ -16,7 +17,7 @@ import {
 export class AchievementService {
   private readonly storagePath = join(app.getPath("userData"), "achievements.json");
   private state: AchievementState;
-  private readonly listeners = new Set<(state: AchievementState) => void>();
+  private readonly listeners = new Set<(change: AchievementChange) => void>();
 
   constructor() {
     this.state = this.readFromDisk();
@@ -26,8 +27,8 @@ export class AchievementService {
     return this.state;
   }
 
-  /** Fires listener whenever state changes. Returns unsubscribe. */
-  onChange(listener: (state: AchievementState) => void): () => void {
+  /** Fires listener with the achievement that changed. Returns unsubscribe. */
+  onChange(listener: (change: AchievementChange) => void): () => void {
     this.listeners.add(listener);
     return () => this.listeners.delete(listener);
   }
@@ -45,41 +46,43 @@ export class AchievementService {
       return this.state;
     }
     
+    const record = { unlockedAt: Date.now(), seen: false };
     this.state = {
       ...this.state,
       unlocked: {
         ...this.state.unlocked,
-        [id]: { unlockedAt: Date.now(), seen: false }
+        [id]: record
       }
     };
     this.persist();
-    this.emit();
+    this.emit({ id, record });
     console.log("achievement service unlock emitted", id, ACHIEVEMENT_DEFS[id]);
     return this.state;
   }
 
   markSeen(id: string): AchievementState {
-    const record = this.state.unlocked[id];
-    if (!record || record.seen) {
+    const existing = this.state.unlocked[id];
+    if (!existing || existing.seen) {
       return this.state;
     }
 
+    const record = { ...existing, seen: true };
     this.state = {
       ...this.state,
       unlocked: {
         ...this.state.unlocked,
-        [id]: { ...record, seen: true }
+        [id]: record
       }
     };
     this.persist();
-    this.emit();
+    this.emit({ id, record });
     return this.state;
   }
 
-  private emit(): void {
-    console.log("achievement service emit", this.state);
+  private emit(change: AchievementChange): void {
+    console.log("achievement service emit", change);
     for (const listener of this.listeners) {
-      listener(this.state);
+      listener(change);
     }
   }
 

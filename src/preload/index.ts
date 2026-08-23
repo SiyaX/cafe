@@ -1,8 +1,10 @@
 import { contextBridge, ipcRenderer } from "electron";
 import {
   IPC_CHANNELS,
-  type AchievementState,
+  type AchievementChange,
   type AppSettings,
+  type CafeStaffMember,
+  type CafeState,
   type MazzoApi,
   type RevealedReward
 } from "../shared";
@@ -15,13 +17,13 @@ const api: MazzoApi = {
     ipcRenderer.on(IPC_CHANNELS.settingsChanged, handler);
     return () => ipcRenderer.removeListener(IPC_CHANNELS.settingsChanged, handler);
   },
-  getPetConfig: () => ipcRenderer.invoke(IPC_CHANNELS.petConfigGet),
+  getPetConfig: (id) => ipcRenderer.invoke(IPC_CHANNELS.petConfigGet, id),
   openSettings: () => ipcRenderer.invoke(IPC_CHANNELS.settingsOpen),
   setMousePassthrough: (windowKind, ignore) =>
     ipcRenderer.invoke(IPC_CHANNELS.windowMousePassthrough, windowKind, ignore),
   getAchievements: () => ipcRenderer.invoke(IPC_CHANNELS.achievementsGet),
   onAchievementsChanged: (listener) => {
-    const handler = (_event: Electron.IpcRendererEvent, state: AchievementState) => listener(state);
+    const handler = (_event: Electron.IpcRendererEvent, change: AchievementChange) => listener(change);
     ipcRenderer.on(IPC_CHANNELS.achievementsChanged, handler);
     return () => ipcRenderer.removeListener(IPC_CHANNELS.achievementsChanged, handler);
   },
@@ -35,6 +37,22 @@ const api: MazzoApi = {
       listener(reward);
     ipcRenderer.on(IPC_CHANNELS.rewardChanged, handler);
     return () => ipcRenderer.removeListener(IPC_CHANNELS.rewardChanged, handler);
+  },
+  getCafe: () => ipcRenderer.invoke(IPC_CHANNELS.cafeGet),
+  onCafeChanged: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, state: CafeState) => listener(state);
+    ipcRenderer.on(IPC_CHANNELS.cafeChanged, handler);
+    return () => ipcRenderer.removeListener(IPC_CHANNELS.cafeChanged, handler);
+  },
+  onStaffAppeared: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, staff: CafeStaffMember) => listener(staff);
+    ipcRenderer.on(IPC_CHANNELS.staffAppeared, handler);
+    return () => ipcRenderer.removeListener(IPC_CHANNELS.staffAppeared, handler);
+  },
+  onStaffDisappeared: (listener) => {
+    const handler = (_event: Electron.IpcRendererEvent, staff: CafeStaffMember) => listener(staff);
+    ipcRenderer.on(IPC_CHANNELS.staffDisappeared, handler);
+    return () => ipcRenderer.removeListener(IPC_CHANNELS.staffDisappeared, handler);
   }
 };
 

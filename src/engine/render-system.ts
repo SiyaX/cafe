@@ -37,6 +37,8 @@ export class RenderSystem implements System {
     private readonly eventBus: EventBus<EngineEvents>
   ) {}
 
+  private ready = false;
+
   async start(): Promise<void> {
 
     this.app = new Application();
@@ -50,18 +52,65 @@ export class RenderSystem implements System {
 
     this.host.appendChild(this.app.canvas);
 
-    for (const pet of this.pets) {
-      const petContainer = new Container();
-      const display = await this.createPetDisplay(pet);
+    // Accept addPet() from this point; mountPet is idempotent if start() also
+    // iterates pets that were pushed while init was in flight.
+    this.ready = true;
 
-      petContainer.addChild(display);
-      this.enablePetInteraction(pet, petContainer);
-      this.petContainers.set(pet, petContainer);
-      this.app.stage.addChild(petContainer);
+    for (const pet of [...this.pets]) {
+      await this.mountPet(pet);
     }
-
     this.applySettings(this.settings);
     this.update(0);
+  }
+
+  async addPet(pet: Pet): Promise<void> {
+    if (this.pets.some((existing) => existing.config.id === pet.config.id)) {
+      return;
+    }
+
+    this.pets.push(pet);
+
+    if (this.ready) {
+      await this.mountPet(pet);
+      this.placePets();
+    }
+  }
+
+  removePet(petId: string): void {
+    const index = this.pets.findIndex((pet) => pet.config.id === petId);
+    if (index === -1) {
+      return;
+    }
+
+    const [pet] = this.pets.splice(index, 1);
+    if (!pet) {
+      return;
+    }
+
+    const container = this.petContainers.get(pet);
+    if (container) {
+      container.destroy({ children: true });
+      this.petContainers.delete(pet);
+    }
+    this.spriteStates.delete(pet);
+
+    if (this.ready) {
+      this.placePets();
+    }
+  }
+
+  private async mountPet(pet: Pet): Promise<void> {
+    if (!this.app || this.petContainers.has(pet)) {
+      return;
+    }
+
+    const petContainer = new Container();
+    const display = await this.createPetDisplay(pet);
+
+    petContainer.addChild(display);
+    this.enablePetInteraction(pet, petContainer);
+    this.petContainers.set(pet, petContainer);
+    this.app.stage.addChild(petContainer);
   }
 
   private enablePetInteraction(pet: Pet, petContainer: Container): void {
@@ -95,6 +144,7 @@ export class RenderSystem implements System {
   }
 
   stop(): void {
+    this.ready = false;
     this.app?.destroy(true);
     this.app = null;
     this.petContainers.clear();
@@ -107,6 +157,10 @@ export class RenderSystem implements System {
   }
 
   private placePets(): void {
+    if (this.pets.length === 0) {
+      return;
+    }
+
     const spacing = Math.max(...this.pets.map((pet) => pet.visualSize.width)) + 24;
     const centerIndex = (this.pets.length - 1) / 2;
 

@@ -2,17 +2,39 @@ import { create } from "zustand";
 import {
   ACHIEVEMENT_DEFS,
   EMPTY_ACHIEVEMENT_STATE,
+  type AchievementChange,
   type AchievementDef,
   type AchievementState,
   type NotificationAnchor
 } from "@/shared/achievements";
+import type { CafeStaffMember } from "@/shared/cafe";
+
+export type ToastKind = "attend" | "withdraw" | "achievement";
+
+export type Toast = StaffToast | AchievementToast;
+type StaffToast = {
+  id?: string;
+  kind: "attend" | "withdraw";
+  staff: CafeStaffMember;
+};
+type AchievementToast = {
+  id?: string;
+  kind: "achievement";
+  achievement: AchievementDef;
+};
+
+const TOAST_DURATION_MS = 3300;
 
 interface NotificationsStore {
   achievements: AchievementState;
+  toasts: Toast[];
   hydrate: () => Promise<void>;
   setAchievements: (state: AchievementState) => void;
+  applyAchievementChange: (change: AchievementChange) => void;
   unlock: (id: string) => Promise<void>;
   markSeen: (id: string) => Promise<void>;
+  pushToast: (toast: Toast) => void;
+  dismissToast: (id: string) => void;
 }
 
 /**
@@ -22,6 +44,7 @@ interface NotificationsStore {
  */
 export const useNotificationsStore = create<NotificationsStore>((set) => ({
   achievements: EMPTY_ACHIEVEMENT_STATE,
+  toasts: [],
   hydrate: async () => {
     const state = await window.mazzo.getAchievements();
     set({ achievements: state });
@@ -30,14 +53,45 @@ export const useNotificationsStore = create<NotificationsStore>((set) => ({
     set({ achievements: state });
     console.log("setAchievements", state);
   },
+  applyAchievementChange: (change) => {
+    set((state) => ({
+      achievements: {
+        unlocked: {
+          ...state.achievements.unlocked,
+          [change.id]: change.record
+        }
+      }
+    }));
+  },
   unlock: async (id) => {
-    console.log("notification store unlock", id);
+    console.log("achievement unlock", id);
     const state = await window.mazzo.unlockAchievement(id);
     set({ achievements: state });
   },
   markSeen: async (id) => {
     const state = await window.mazzo.markAchievementSeen(id);
     set({ achievements: state });
+  },
+  pushToast: (toast) => {
+    const { kind } = toast;
+    if (kind === "attend" || kind === "withdraw") {
+      const { staff } = toast;
+      const id = `${kind}-${staff.id}-${Date.now()}`;
+      set((state) => ({ toasts: [...state.toasts, { id, kind, staff }] }));
+      window.setTimeout(() => {
+        set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) }));
+      }, TOAST_DURATION_MS);
+    } else if (kind === "achievement") {
+      const { achievement } = toast;
+      const id = `${kind}-${achievement.id}-${Date.now()}`;
+      set((state) => ({ toasts: [...state.toasts, { id, kind, achievement }] }));
+      window.setTimeout(() => {
+        set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) }));
+      }, TOAST_DURATION_MS);
+    }
+  },
+  dismissToast: (id) => {
+    set((state) => ({ toasts: state.toasts.filter((toast) => toast.id !== id) }));
   }
 }));
 

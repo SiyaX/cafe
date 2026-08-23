@@ -1,6 +1,7 @@
 import { Engine } from "../engine";
 import { EventBus } from "../event-bus";
 import { RenderSystem } from "../render-system";
+import type { CafeStaffMember, PetConfig } from "@/shared";
 
 export interface EngineEvents {
     "pet:state-changed": {
@@ -22,4 +23,6 @@ export interface EngineEvents {
     engine: Engine;
     renderSystem: RenderSystem;
     eventBus: EventBus<EngineEvents>;
+    addStaff: (staff: CafeStaffMember, petConfig: PetConfig) => Promise<void>;
+    removeStaff: (staffId: string) => void;
   }

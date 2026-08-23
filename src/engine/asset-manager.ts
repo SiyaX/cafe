@@ -1,5 +1,4 @@
 import { Assets, type Texture } from "pixi.js";
-import type { PetConfig } from "../shared";
 
 const spriteUrlMap = import.meta.glob<string>("../../assets/sprites/*.png", {
   eager: true,
@@ -20,12 +19,6 @@ function buildSpriteRegistry(): Record<string, string> {
 
 export class AssetManager {
   private readonly spriteRegistry = buildSpriteRegistry();
-
-  constructor(private readonly getPetConfig: () => Promise<PetConfig>) {}
-
-  async loadDefaultPetConfig(): Promise<PetConfig> {
-    return this.getPetConfig();
-  }
 
   resolveSpriteUrl(key: string): string {
     const url = this.spriteRegistry[key];

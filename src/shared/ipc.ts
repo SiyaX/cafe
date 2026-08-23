@@ -12,5 +12,9 @@ export const IPC_CHANNELS = {
   rewardReveal: "reward:reveal",
   rewardDismiss: "reward:dismiss",
   rewardGet: "reward:get",
-  rewardChanged: "reward:changed"
+  rewardChanged: "reward:changed",
+  cafeGet: "cafe:get",
+  cafeChanged: "cafe:changed",
+  staffAppeared: "cafe:staff-appeared",
+  staffDisappeared: "cafe:staff-disappeared",
 } as const;
