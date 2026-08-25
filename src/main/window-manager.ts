@@ -5,7 +5,6 @@ import {
   SETTINGS_WINDOW_HEIGHT,
   SETTINGS_WINDOW_WIDTH,
   TOOLBAR_GAP,
-  TOOLBAR_HEIGHT,
   TOOLBAR_WIDTH,
   IPC_CHANNELS,
   type AchievementChange,
@@ -133,14 +132,15 @@ export class WindowManager {
   }
 
   private createToolbarWindow(): void {
+    const settings = this.getSettings();
     const display = screen.getPrimaryDisplay();
     const workArea = display.workArea;
 
     this.toolbarWindow = new BrowserWindow({
       x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: 0,
+      y: workArea.y,
       width: TOOLBAR_WIDTH,
-      height: workArea.y + workArea.height ,
+      height: workArea.height - settings.petPosition.bottomOffset,
       frame: false,
       transparent: true,
       resizable: false,
@@ -246,9 +246,9 @@ export class WindowManager {
     const workArea = display.workArea;
     this.toolbarWindow.setBounds({
       x: workArea.x + workArea.width - TOOLBAR_WIDTH - TOOLBAR_GAP,
-      y: workArea.y + workArea.height - settings.petPosition.bottomOffset - TOOLBAR_HEIGHT - TOOLBAR_GAP,
+      y: workArea.y,
       width: TOOLBAR_WIDTH,
-      height: TOOLBAR_HEIGHT
+      height: workArea.height - settings.petPosition.bottomOffset,
     });
   }
 

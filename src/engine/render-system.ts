@@ -73,7 +73,7 @@ export class RenderSystem implements System {
 
     if (this.ready) {
       await this.mountPet(pet);
-      this.placePets();
+      this.placePet(pet);
     }
   }
 
@@ -94,10 +94,6 @@ export class RenderSystem implements System {
       this.petContainers.delete(pet);
     }
     this.spriteStates.delete(pet);
-
-    if (this.ready) {
-      this.placePets();
-    }
   }
 
   private async mountPet(pet: Pet): Promise<void> {
@@ -158,21 +154,17 @@ export class RenderSystem implements System {
   }
 
   private placePets(): void {
-    if (this.pets.length === 0) {
-      return;
+    for (const pet of this.pets) {
+      this.placePet(pet);
     }
+  }
 
-    const spacing = Math.max(...this.pets.map((pet) => pet.visualSize.width)) + 24;
-    const centerIndex = (this.pets.length - 1) / 2;
-
-    this.pets.forEach((pet, index) => {
-      pet.setHorizontalAnchor(this.settings.petPosition.horizontalAnchor);
-
-      const offset = (index - centerIndex) * spacing;
-      const minX = pet.visualSize.width;
-      const maxX = Math.max(minX, this.host.clientWidth);
-      pet.position.x = Math.min(Math.max(pet.position.x + offset, minX), maxX);
-    });
+  /** Spawn or re-anchor a single pet without moving the others. */
+  private placePet(pet: Pet): void {
+    pet.setHorizontalAnchor(this.settings.petPosition.horizontalAnchor);
+    const minX = pet.visualSize.width;
+    const maxX = Math.max(minX, this.host.clientWidth);
+    pet.position.x = Math.min(Math.max(pet.position.x, minX), maxX);
   }
 
   /**
