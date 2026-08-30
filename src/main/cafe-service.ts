@@ -30,7 +30,7 @@ export class CafeService {
   private readonly storagePath = join(app.getPath("userData"), "cafe.json");
   private state: CafeState;
   private started = false;
-  private testAttendTimer: ReturnType<typeof setTimeout> | null = null;
+  private attendTimer: ReturnType<typeof setTimeout> | null = null;
 
   private readonly changeListeners = new Set<(state: CafeState) => void>();
   private readonly appearListeners = new Set<(staff: CafeStaffMember, achievements: AchievementDef[]) => void>();
@@ -66,8 +66,8 @@ export class CafeService {
   }
 
   /**
-   * Begin the cafe simulation. Staff start off-duty; the test schedule clocks
-   * the boss in after a short delay.
+   * Begin the cafe simulation. The first staff clocks in immediately;
+   * later arrivals are scheduled after each attend.
    */
   start(): void {
     if (this.started) {
@@ -75,21 +75,11 @@ export class CafeService {
     }
     this.started = true;
     this.attend(getStaff(PETS_CONFIG[0]));
-    this.testAttendTimer = setTimeout(() => {
-      this.testAttendTimer = setTimeout(() => {
-        this.testAttendTimer = null;
-        this.attend(getStaff(PETS_CONFIG[2]));
-      }, TEST_BOSS_ATTEND_DELAY_MS);
-      this.attend(getStaff(PETS_CONFIG[1]));
-    }, TEST_BOSS_ATTEND_DELAY_MS);
   }
 
   stop(): void {
-    if (this.testAttendTimer !== null) {
-      clearTimeout(this.testAttendTimer);
-      this.testAttendTimer = null;
-    }
     this.started = false;
+    this.clearAttendTimer();
   }
 
   /** Clock a staff member in. No-op if they are already on duty. */
@@ -104,6 +94,7 @@ export class CafeService {
     };
     this.emitAppeared(staff);
     this.emitChange();
+    this.scheduleNextAttendance();
     return this.state;
   }
 
@@ -178,6 +169,43 @@ export class CafeService {
     this.persist();
     this.emitChange();
     return this.state;
+  }
+
+  /**
+   * After someone clocks in, pick a random off-duty pet and book their arrival.
+   * Does not schedule withdrawals.
+   */
+  private scheduleNextAttendance(): void {
+    this.clearAttendTimer();
+    if (!this.started) {
+      return;
+    }
+
+    const onDutyIds = new Set(this.state.onDuty.map((member) => member.id));
+    const absent = PETS_CONFIG.filter((pet) => !onDutyIds.has(pet.id));
+    if (absent.length === 0) {
+      return;
+    }
+
+    const next = absent[Math.floor(Math.random() * absent.length)];
+    if (!next) {
+      return;
+    }
+
+    this.attendTimer = setTimeout(() => {
+      this.attendTimer = null;
+      if (!this.started) {
+        return;
+      }
+      this.attend(getStaff(next));
+    }, NEXT_ATTEND_DELAY_MS);
+  }
+
+  private clearAttendTimer(): void {
+    if (this.attendTimer !== null) {
+      clearTimeout(this.attendTimer);
+      this.attendTimer = null;
+    }
   }
 
   private emitChange(): void {
