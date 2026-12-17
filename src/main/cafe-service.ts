@@ -12,8 +12,8 @@ import {
   type CafeState
 } from "../shared";
 
-/** Temporary test: boss clocks in this many ms after the cafe starts. */
-const TEST_BOSS_ATTEND_DELAY_MS = 5000;
+/** Delay before the next absentee's attendance after someone clocks in. */
+const NEXT_ATTEND_DELAY_MS = 1000;
 
 interface PersistedCafeState {
   income: number;
